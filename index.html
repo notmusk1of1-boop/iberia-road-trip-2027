@@ -42,6 +42,20 @@ section{margin-bottom:63px}.section-title{display:flex;align-items:end;justify-c
 @media print{.city-stay{break-inside:auto}.day-entry{break-inside:avoid}}
 </style>
 <style>
+.itinerary-term{display:inline;max-width:100%;border:0;border-radius:3px;padding:0 .13em;background:#f4e6bb;color:#234238;font:inherit;text-align:inherit;text-decoration:underline dotted;text-underline-offset:.2em;cursor:pointer}
+.itinerary-term:hover,.itinerary-term[aria-expanded=true]{background:#edd293}
+.itinerary-term:focus-visible,.itinerary-note :focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.itinerary-note{position:fixed;z-index:100;width:min(340px,calc(100% - 24px));box-sizing:border-box;overflow:auto;overscroll-behavior:contain;background:var(--white);color:var(--ink);border:1px solid #a2b6a7;border-radius:13px;padding:13px 15px 15px;box-shadow:0 8px 30px #17332c30}
+.itinerary-note[hidden]{display:none}
+.itinerary-note-head{display:flex;align-items:start;justify-content:space-between;gap:10px}
+.itinerary-note-head h3{font-size:17px;line-height:1.45;margin:3px 0 0}
+.itinerary-note-head button{flex:none;min-width:36px;min-height:36px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--green);font-size:21px;cursor:pointer}
+.itinerary-note p{font-size:15px;line-height:1.65;margin:6px 0 0}
+.itinerary-note a{display:inline-block;margin-top:10px;color:var(--green);font-size:14px;font-weight:650}
+.itinerary-note a[hidden]{display:none}
+@media print{.itinerary-note{display:none!important}.itinerary-term{background:none;padding:0;text-decoration:none}}
+</style>
+<style>
 .stay-notice{padding:18px 22px;background:#eee8db;border-left:4px solid #a4522e;border-radius:4px 12px 12px 4px;margin-bottom:24px;font-size:14px;line-height:1.9}.stay-card{border:1px solid var(--line);border-radius:19px;background:var(--white);overflow:hidden;margin:0 0 28px;scroll-margin-top:85px}.stay-top{display:flex;justify-content:space-between;gap:25px;padding:26px 28px}.stay-city{font-size:14px;color:var(--green);font-weight:750}.stay-top h3{font-size:26px;margin:7px 0 4px;line-height:1.35}.stay-top p,.stay-dates small{color:var(--muted);font-size:13px}.stay-dates{font-weight:700;text-align:right;white-space:nowrap}.stay-dates small{display:block;margin-top:7px;font-weight:400}.stay-photos{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--paper)}.stay-photos img{height:285px;width:100%;object-fit:cover}.stay-photos figcaption{padding:9px 15px;font-size:12px;color:var(--muted)}.stay-body{padding:23px 28px 25px}.stay-label{color:var(--muted);font-size:12px;letter-spacing:.04em}.stay-room h4{font-size:22px;margin:4px 0}.stay-room p{font-size:14px;color:var(--muted)}.stay-price{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px;background:#edf1e7;border-radius:12px;margin:20px 0}.stay-price strong{display:block;font-size:32px;line-height:1.4;color:var(--green)}.stay-price strong small{font-size:13px;font-weight:500}.stay-price span{display:block;font-size:13px}.stay-price p{font-size:13px;line-height:1.9;color:#506158}.stay-facts{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin:24px 0}.stay-facts dt{font-weight:750;font-size:15px;margin-bottom:5px}.stay-facts dd{margin:0;font-size:14px;line-height:1.9;color:#526159}.stay-links{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;font-size:13px}.stay-links a{text-decoration:none}.stay-book{background:var(--green);color:white!important;border-radius:7px;padding:10px 14px;font-weight:700}.stay-source{color:var(--muted);font-size:12px;margin-top:15px;line-height:1.8}.stay-pending-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.stay-pending{border:1px dashed #bdc4b5;padding:22px;border-radius:14px;scroll-margin-top:85px}.stay-pending h3{font-size:22px;margin:5px 0}.stay-pending p{font-size:13px;color:var(--muted);line-height:1.9}.pending-images{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:15px 0}.pending-images span{background:#e9ebe3;text-align:center;color:#899181;padding:26px 5px;font-size:12px;border-radius:6px}
 @media(max-width:680px){.stay-top{padding:20px;display:block}.stay-top h3{font-size:22px}.stay-dates{text-align:left;margin-top:15px;font-size:14px}.stay-dates br{display:none}.stay-dates small{margin-top:3px}.stay-photos img{height:160px}.stay-photos figcaption{padding:8px;font-size:10px}.stay-body{padding:20px}.stay-price{grid-template-columns:1fr;gap:12px;padding:15px}.stay-facts{grid-template-columns:1fr;gap:17px}.stay-pending-grid{grid-template-columns:1fr}.stay-room h4{font-size:20px}.stay-price strong{font-size:29px}}
 </style><style>
@@ -126,13 +140,13 @@ section{margin-bottom:63px}.section-title{display:flex;align-items:end;justify-c
   <p class="map-source">地图边界 <a href="https://www.naturalearthdata.com/">Natural Earth</a> · 道路数据 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>，经 <a href="https://routing.openstreetmap.de/">OSRM</a> 查询。</p>
 </section>
 <section id="days">
-  <div class="section-title"><div><h2>按城市看行程</h2><p>同一过夜城市放在一个框内，按日期展开每天的安排。1 月 14 日落地，25 日起飞。</p></div></div>
-  <div class="days"><article class="city-stay"><header class="city-stay-heading"><div><span class="city-range">1/14–1/16</span><h3>巴塞罗那</h3></div><span class="night-count">住 3 晚</span></header><div class="city-days"><div class="day-entry" id="day-1"><div class="entry-date"><strong>1/14</strong><span>周四</span></div><div class="entry-content"><h3>巴塞罗那落地 · 市区游览</h3><span class="entry-drive">机场进城</span><p>06:55 落地，入境后寄存行李，逛哥特区和海边，下午入住休息。巴塞罗那连续住三晚。</p></div></div><div class="day-entry" id="day-2"><div class="entry-date"><strong>1/15</strong><span>周五</span></div><div class="entry-content"><h3>Tossa de Mar 一日游</h3><span class="entry-drive">往返约 3 小时</span><p>早上出发去 Tossa，游览 Vila Vella、城墙、灯塔和海滩。按冬季天气安排海岸步道，晚上回巴塞罗那。</p></div></div><div class="day-entry" id="day-3"><div class="entry-date"><strong>1/16</strong><span>周六</span></div><div class="entry-content"><h3>安道尔一日游 · 回巴塞罗那</h3><span class="entry-drive">往返约 6 小时</span><p>07:00 左右出发，白天逛安道尔城老街、购物和午餐，15:00 左右返程，晚上回巴塞罗那。当天需两次通过西班牙与安道尔边境。</p></div></div></div></article>
-<article class="city-stay"><header class="city-stay-heading"><div><span class="city-range">1/17–1/18</span><h3>格拉纳达</h3></div><span class="night-count">住 2 晚</span></header><div class="city-days"><div class="day-entry" id="day-4"><div class="entry-date"><strong>1/17</strong><span>周日</span></div><div class="entry-content"><h3>巴塞罗那 → 格拉纳达</h3><span class="entry-drive long-drive">纯驾驶约 11.5–12 小时</span><p>06:30 左右出发，经 A-2 马德里外围、A-4/A-44 内陆南下，途中至少安排 2–3 次休息。含休息用餐约 13–14 小时，预计 20:00–21:00 抵达。两位驾驶员轮换更适合这一段。</p></div></div><div class="day-entry" id="day-5"><div class="entry-date"><strong>1/18</strong><span>周一</span></div><div class="entry-content"><h3>格拉纳达 · 阿尔罕布拉宫</h3><span class="entry-drive">市内游览</span><p>上午参观含纳斯瑞德宫的 Alhambra General，按票面时段入场，留 3–4 小时。下午逛阿尔拜辛和圣尼古拉斯观景台，晚上继续住格拉纳达。</p></div></div></div></article>
-<article class="city-stay"><header class="city-stay-heading"><div><span class="city-range">1/19–1/20</span><h3>塞维利亚</h3></div><span class="night-count">住 2 晚</span></header><div class="city-days"><div class="day-entry" id="day-6"><div class="entry-date"><strong>1/19</strong><span>周二</span></div><div class="entry-content"><h3>格拉纳达 → 塞维利亚</h3><span class="entry-drive">自驾约 3 小时</span><p>上午可在格拉纳达慢逛，午前后出发去塞维利亚。下午游览西班牙广场和玛丽亚路易莎公园，晚上逛圣十字区。</p></div></div><div class="day-entry" id="day-7"><div class="entry-date"><strong>1/20</strong><span>周三</span></div><div class="entry-content"><h3>塞维利亚 · 完整一天</h3><span class="entry-drive">市内步行＋公共交通</span><p>上午王宫，下午大教堂与吉拉尔达塔，晚上可选弗拉门戈，继续住塞维利亚。</p></div></div></div></article>
-<article class="city-stay"><header class="city-stay-heading"><div><span class="city-range">1/21–1/22</span><h3>里斯本</h3></div><span class="night-count">住 2 晚</span></header><div class="city-days"><div class="day-entry" id="day-8"><div class="entry-date"><strong>1/21</strong><span>周四</span></div><div class="entry-content"><h3>塞维利亚 → 里斯本</h3><span class="entry-drive">自驾约 4.5–5.5 小时</span><p>上午出发进入葡萄牙，时钟拨慢 1 小时。下午逛商业广场、阿尔法玛或希亚多，里斯本连续住两晚。</p></div></div><div class="day-entry" id="day-9"><div class="entry-date"><strong>1/22</strong><span>周五</span></div><div class="entry-content"><h3>里斯本 · 罗卡角一日游</h3><span class="entry-drive">往返约 100 公里，约 2 小时</span><p>上午游览里斯本，午后前往罗卡角，海角留 1–1.5 小时。白天看海，留意大风和湿滑路面，可按时间顺路去卡斯凯什，晚上回里斯本。</p></div></div></div></article>
-<article class="city-stay"><header class="city-stay-heading"><div><span class="city-range">1/23–1/24</span><h3>马德里</h3></div><span class="night-count">住 2 晚</span></header><div class="city-days"><div class="day-entry" id="day-10"><div class="entry-date"><strong>1/23</strong><span>周六</span></div><div class="entry-content"><h3>里斯本 → 马德里</h3><span class="entry-drive long-drive">自驾约 6–7 小时</span><p>09:00 左右出发，经梅里达方向返回西班牙，时钟拨快 1 小时。傍晚至晚间抵马德里，连续住两晚。</p></div></div><div class="day-entry" id="day-11"><div class="entry-date"><strong>1/24</strong><span>周日</span></div><div class="entry-content"><h3>马德里 · 完整一天</h3><span class="entry-drive">市内步行＋公共交通</span><p>上午逛太阳门广场、主广场和王宫周边，下午到丽池公园散步。按兴趣可把半天留给博物馆。晚上整理行李，确认次日还车流程并加油。</p></div></div></div></article>
-<article class="city-stay"><header class="city-stay-heading"><div><span class="city-range">1/25</span><h3>马德里 → 巴塞罗那机场 · 回程</h3></div><span class="night-count">21:50 起飞</span></header><div class="city-days"><div class="day-entry" id="day-12"><div class="entry-date"><strong>1/25</strong><span>周一</span></div><div class="entry-content"><h3>马德里退房 → 巴塞罗那机场</h3><span class="entry-drive long-drive">自驾约 6–7 小时 · 21:50 起飞</span><p>建议 07:00–07:30 退房出发，中途留用餐和休息时间，目标 16:00–17:00 到巴塞罗那机场还车，18:00 前到 T1 办理值机。当天另留交通延误、加油、验车和前往航站楼的余量。21:50 起飞，经阿布扎比中转，27 日 08:40 抵香港。</p></div></div></div></article></div>
+  <div class="section-title"><div><h2>按城市看行程</h2><p>1 月 14 日落地，25 日起飞。点击浅黄色关键词查看与当天安排有关的解释。</p></div></div>
+  <div class="days"><article class="city-stay"><header class="city-stay-heading"><div><span class="city-range">1/14–1/16</span><h3>巴塞罗那</h3></div><span class="night-count">住 3 晚</span></header><div class="city-days"><div class="day-entry" id="day-1"><div class="entry-date"><strong>1/14</strong><span>周四</span></div><div class="entry-content"><h3>巴塞罗那落地 · 市区游览</h3><span class="entry-drive">机场进城</span><p>06:55 落地，入境后<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="清晨抵达后先寄存，下午再回来办理入住。可以先问酒店能否在入住前存包，护照和贵重物品随身带。" data-url="#stays" data-label="查看住宿">寄存行李</button>，逛<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="巴塞罗那老城里适合步行的一片街区。落地当天可以围绕巴塞罗那大教堂逛一小圈，再按体力决定要不要走去海边。" data-url="#poi-barcelona-cathedral" data-label="查看大教堂">哥特区</button>和海边，下午入住休息。巴塞罗那连续住三晚。</p></div></div><div class="day-entry" id="day-2"><div class="entry-date"><strong>1/15</strong><span>周五</span></div><div class="entry-content"><h3>Tossa de Mar 一日游</h3><span class="entry-drive">往返约 3 小时</span><p>早上出发去 Tossa，游览 <button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="托萨海边的城墙老城。可以从海滩旁沿城墙往高处走，看老城和海湾，再按体力决定是否继续到灯塔。">Vila Vella</button>、城墙、灯塔和海滩。按冬季天气安排<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="这一段可以临时取舍。冬天如果下雨、风大或地面湿滑，就逛老城和海边平路，晚上仍回巴塞罗那。">海岸步道</button>，晚上回巴塞罗那。</p></div></div><div class="day-entry" id="day-3"><div class="entry-date"><strong>1/16</strong><span>周六</span></div><div class="entry-content"><h3>安道尔一日游 · 回巴塞罗那</h3><span class="entry-drive">往返约 6 小时</span><p>07:00 左右出发，白天逛<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="安道尔城是这次当天往返的目的地。老街、购物和午饭集中安排，给下午下山和跨境留出时间。">安道尔城老街</button>、购物和午餐，15:00 左右返程，晚上回巴塞罗那。当天需<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="去程从西班牙进入安道尔，返程再回西班牙。提前确认租车跨境许可和冬季装备，带好护照，早上查路况。" data-url="#safety" data-label="查看雪路和跨境提醒">两次通过西班牙与安道尔边境</button>。</p></div></div></div></article>
+<article class="city-stay"><header class="city-stay-heading"><div><span class="city-range">1/17–1/18</span><h3>格拉纳达</h3></div><span class="night-count">住 2 晚</span></header><div class="city-days"><div class="day-entry" id="day-4"><div class="entry-date"><strong>1/17</strong><span>周日</span></div><div class="entry-content"><h3>巴塞罗那 → 格拉纳达</h3><span class="entry-drive long-drive">纯驾驶约 11.5–12 小时</span><p>06:30 左右出发，经 <button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="这天经马德里外围转向南下，目的地是格拉纳达。马德里市区游览安排在 1 月 24 日，这次路过不用进城。">A-2 马德里外围、A-4/A-44</button> 内陆南下，途中至少安排 2–3 次休息。<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="这是从出发到抵达预留的整段时间，已把休息和吃饭算进去。当天以赶路和入住为主，阿尔罕布拉宫安排在次日上午。" data-url="#day-5" data-label="查看次日行程">含休息用餐约 13–14 小时</button>，预计 20:00–21:00 抵达。两位驾驶员轮换更适合这一段。</p></div></div><div class="day-entry" id="day-5"><div class="entry-date"><strong>1/18</strong><span>周一</span></div><div class="entry-content"><h3>格拉纳达 · 阿尔罕布拉宫</h3><span class="entry-drive">市内游览</span><p>上午参观含<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="阿尔罕布拉宫园区里的核心宫殿。购票选的时间是进这座宫殿的时间，购票页建议早一小时到园区，带购票时登记的护照原件。" data-url="#poi-alhambra" data-label="查看预约和门票">纳斯瑞德宫</button>的 <button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="阿尔罕布拉宫的日间通票，包含纳斯瑞德宫、城堡和赫内拉利费花园。先围绕票上的纳斯瑞德宫时段安排路线。" data-url="#poi-alhambra" data-label="查看通票详情">Alhambra General</button>，按票面时段入场，留 3–4 小时。下午逛<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="阿尔拜辛是山坡老城，圣尼古拉斯观景台就在这个街区。上午在宫里看建筑，下午从对面山坡回望整座阿尔罕布拉宫。" data-url="https://turismo.granada.org/en/mirador-san-nicolas-viewpoint" data-label="格拉纳达旅游局">阿尔拜辛和圣尼古拉斯观景台</button>，晚上继续住格拉纳达。</p></div></div></div></article>
+<article class="city-stay"><header class="city-stay-heading"><div><span class="city-range">1/19–1/20</span><h3>塞维利亚</h3></div><span class="night-count">住 2 晚</span></header><div class="city-days"><div class="day-entry" id="day-6"><div class="entry-date"><strong>1/19</strong><span>周二</span></div><div class="entry-content"><h3>格拉纳达 → 塞维利亚</h3><span class="entry-drive">自驾约 3 小时</span><p>上午可在格拉纳达慢逛，午前后出发去塞维利亚。下午游览<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="这两处在一起，可以先看西班牙广场的半圆形建筑和瓷砖，再走进旁边公园散步。适合抵达塞维利亚后一起逛。">西班牙广场和玛丽亚路易莎公园</button>，晚上逛<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="塞维利亚老城的一片小巷和广场，靠近第二天要去的王宫和大教堂。今晚可以在这里边走边找晚餐。">圣十字区</button>。</p></div></div><div class="day-entry" id="day-7"><div class="entry-date"><strong>1/20</strong><span>周三</span></div><div class="entry-content"><h3>塞维利亚 · 完整一天</h3><span class="entry-drive">市内步行＋公共交通</span><p>上午<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="这里是塞维利亚王宫（Real Alcázar），上午留给宫殿和庭院花园。附近就是下午要去的大教堂，两处各用各的门票。" data-url="#poi-seville-alcazar" data-label="查看塞维利亚王宫">王宫</button>，下午<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="吉拉尔达塔就是大教堂旁的钟楼，适合放在同一次参观里。如果想登塔，选票时核对是否包含塔楼。" data-url="#poi-seville-cathedral" data-label="查看参观详情">大教堂与吉拉尔达塔</button>，晚上可选<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="塞维利亚晚上的可选安排，可以看一场现场歌唱、吉他和舞蹈表演。白天逛累了，留时间吃饭和休息也合适。">弗拉门戈</button>，继续住塞维利亚。</p></div></div></div></article>
+<article class="city-stay"><header class="city-stay-heading"><div><span class="city-range">1/21–1/22</span><h3>里斯本</h3></div><span class="night-count">住 2 晚</span></header><div class="city-days"><div class="day-entry" id="day-8"><div class="entry-date"><strong>1/21</strong><span>周四</span></div><div class="entry-content"><h3>塞维利亚 → 里斯本</h3><span class="entry-drive">自驾约 4.5–5.5 小时</span><p>上午出发进入葡萄牙，<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="进葡萄牙后用当地时间。举例说，西班牙 15:00 相当于里斯本 14:00。导航预计到达时间和酒店入住时间都留意时区。">时钟拨慢 1 小时</button>。下午逛<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="商业广场在河边，阿尔法玛适合走坡道逛老巷，希亚多适合找咖啡馆休息。长途开车后，挑一处慢逛就够。">商业广场、阿尔法玛或希亚多</button>，里斯本连续住两晚。</p></div></div><div class="day-entry" id="day-9"><div class="entry-date"><strong>1/22</strong><span>周五</span></div><div class="entry-content"><h3>里斯本 · 罗卡角一日游</h3><span class="entry-drive">往返约 100 公里，约 2 小时</span><p><button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="如果要参观热罗尼莫斯修道院，可以把上午留给贝伦区，午后再去罗卡角。修道院回廊和教堂分开参观。" data-url="#poi-jeronimos" data-label="查看修道院预约">上午游览里斯本</button>，午后前往<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="里斯本以西、辛特拉一带的大西洋海岬，主要看悬崖和海景。留出白天参观时间，遇强风、大雾或关闭就留在里斯本。" data-url="https://www.visitlisboa.com/pt-pt/locais/cabo-da-roca" data-label="里斯本旅游局">罗卡角</button>，海角留 1–1.5 小时。白天看海，留意大风和湿滑路面，可按时间顺路去<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="这是海边小镇，可以作为罗卡角之后的顺路停留。天气不好或回程已经偏晚，就直接回里斯本。">卡斯凯什</button>，晚上回里斯本。</p></div></div></div></article>
+<article class="city-stay"><header class="city-stay-heading"><div><span class="city-range">1/23–1/24</span><h3>马德里</h3></div><span class="night-count">住 2 晚</span></header><div class="city-days"><div class="day-entry" id="day-10"><div class="entry-date"><strong>1/23</strong><span>周六</span></div><div class="entry-content"><h3>里斯本 → 马德里</h3><span class="entry-drive long-drive">自驾约 6–7 小时</span><p>09:00 左右出发，经<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="梅里达是里斯本开往马德里途经的方向，可以用来规划中途休息。行程里没为梅里达单独留游览时间，今晚住马德里。">梅里达方向</button>返回西班牙，<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="回到西班牙后按马德里当地时间看抵达和入住。例如里斯本 16:00 相当于马德里 17:00，车程小时数照常计算。">时钟拨快 1 小时</button>。傍晚至晚间抵马德里，连续住两晚。</p></div></div><div class="day-entry" id="day-11"><div class="entry-date"><strong>1/24</strong><span>周日</span></div><div class="entry-content"><h3>马德里 · 完整一天</h3><span class="entry-drive">市内步行＋公共交通</span><p>上午逛<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="马德里老城步行的起点，可以在广场找西班牙公路「零公里」标记，再沿 Calle Mayor 往主广场和王宫走。" data-url="https://www.esmadrid.com/en/tourist-information/puerta-del-sol" data-label="马德里旅游局">太阳门广场</button>、<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="地图上搜 Plaza Mayor。它是四面围合的老城广场，游览顺序可以是太阳门广场 → 主广场 → 王宫。">主广场</button>和<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="这里是马德里王宫。只想逛外面，可以走东方广场一带。想进宫，则先看当天的票和入场时段，再定上午步行顺序。" data-url="#poi-madrid-palace" data-label="查看王宫预约">王宫周边</button>，下午到<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="地图上搜 El Retiro。下午可以挑大湖附近散步，上午老城走累了就搭公共交通过去。">丽池公园</button>散步。按兴趣可把半天留给博物馆。晚上整理行李，确认次日<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="今晚先确认租车公司的机场还车入口、油量要求和去航站楼的走法，第二天按合同处理加油和验车。" data-url="#day-12" data-label="查看回程时间安排">还车流程并加油</button>。</p></div></div></div></article>
+<article class="city-stay"><header class="city-stay-heading"><div><span class="city-range">1/25</span><h3>马德里 → 巴塞罗那机场 · 回程</h3></div><span class="night-count">21:50 起飞</span></header><div class="city-days"><div class="day-entry" id="day-12"><div class="entry-date"><strong>1/25</strong><span>周一</span></div><div class="entry-content"><h3>马德里退房 → 巴塞罗那机场</h3><span class="entry-drive long-drive">自驾约 6–7 小时 · 21:50 起飞</span><p>建议 07:00–07:30 退房出发，中途留用餐和休息时间，目标 <button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="这是行程预留的还车目标。导航先设租车公司的还车点，再去航站楼。途中遇到延误，给租车和航司留出联系时间。" data-url="#flight" data-label="查看返程航班">16:00–17:00 到巴塞罗那机场还车</button>，18:00 前到 <button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="T1 指巴塞罗那机场 1 号航站楼。还车点和航站楼可能有一段路，按租车公司指引预留接驳时间，出发前用航司通知再核对航站楼。">T1</button> 办理值机。当天另留交通延误、加油、验车和前往航站楼的余量。21:50 起飞，经阿布扎比中转，27 日 08:40 抵香港。</p></div></div></div></article></div>
 </section>
 <section id="stays"><div class="section-title"><div><span class="eyebrow">WHERE WE STAY</span><h2>这一程，住在哪里</h2></div><p>已选 5 处 · 共 11 晚</p></div>
 <div class="stay-notice"><strong>默认：1 间房、2 位成人、无早、不可取消。</strong>巴塞罗那、格拉纳达报价核于 2026 年 11 月 26 日；塞维利亚、里斯本、马德里报价核于 11 月 27 日；价格会变化，未下单。页面显示的“含税/费均价”为每间每晚均价，有两晚总价时直接列出，其余按均价估算，四舍五入可能与结算总价有差异。停车、早餐及可能另收的城市税另行确认。</div><article class="stay-card" id="stay-barcelona"><header class="stay-top"><div><span class="stay-city">01 / 巴塞罗那 · 连住 3 晚</span><h3>巴塞罗那对角线福朋喜来登酒店</h3><p>Four Points by Sheraton Barcelona Diagonal · 万豪旗下</p></div><div class="stay-dates">1 月 14 日入住<br>1 月 17 日退房<small>2027 · 1 间 / 2 位成人</small></div></header>
@@ -312,6 +326,97 @@ for (const [index, button] of controls.entries()) {
 }
 drawMap();
 </script>
+<div id="itinerary-note" class="itinerary-note" role="dialog" aria-labelledby="itinerary-note-title" aria-describedby="itinerary-note-description" hidden>
+  <div class="itinerary-note-head">
+    <h3 id="itinerary-note-title"></h3>
+    <button type="button" aria-label="关闭解释">×</button>
+  </div>
+  <p id="itinerary-note-description"></p>
+  <a hidden></a>
+</div>
+<script>
+(() => {
+  const days = document.getElementById('days');
+  const note = document.getElementById('itinerary-note');
+  const title = document.getElementById('itinerary-note-title');
+  const description = document.getElementById('itinerary-note-description');
+  const closeButton = note.querySelector('button');
+  const link = note.querySelector('a');
+  const nav = document.querySelector('.nav');
+  let active;
+
+  function close(restoreFocus = false) {
+    if (!active) return;
+    const trigger = active;
+    active = null;
+    trigger.setAttribute('aria-expanded', 'false');
+    note.hidden = true;
+    if (restoreFocus) trigger.focus({preventScroll: true});
+  }
+
+  function position() {
+    if (!active) return;
+    const gap = 8;
+    const edge = 12;
+    const width = document.documentElement.clientWidth;
+    const height = window.innerHeight;
+    const topLimit = Math.max(edge, nav.getBoundingClientRect().bottom + gap);
+    const trigger = active.getBoundingClientRect();
+    if (!trigger.width || trigger.bottom < topLimit || trigger.top > height) {
+      close();
+      return;
+    }
+    const roomBelow = height - trigger.bottom - gap - edge;
+    const roomAbove = trigger.top - gap - topLimit;
+    const below = roomBelow >= note.scrollHeight || roomBelow >= roomAbove;
+    note.style.maxHeight = Math.max(48, below ? roomBelow : roomAbove) + 'px';
+    note.style.left = Math.max(edge, Math.min(trigger.left, width - note.offsetWidth - edge)) + 'px';
+    const top = below ? trigger.bottom + gap : trigger.top - gap - note.offsetHeight;
+    note.style.top = Math.max(topLimit, Math.min(top, height - note.offsetHeight - edge)) + 'px';
+  }
+
+  days.addEventListener('click', event => {
+    const trigger = event.target.closest('.itinerary-term');
+    if (!trigger) return;
+    if (trigger === active) {
+      close(true);
+      return;
+    }
+    close();
+    active = trigger;
+    active.setAttribute('aria-expanded', 'true');
+    title.textContent = trigger.textContent;
+    description.textContent = trigger.dataset.note;
+    link.hidden = !trigger.dataset.url;
+    if (!link.hidden) {
+      link.href = trigger.dataset.url;
+      link.textContent = trigger.dataset.label;
+    }
+    note.hidden = false;
+    note.scrollTop = 0;
+    position();
+    if (active) closeButton.focus({preventScroll: true});
+  });
+
+  closeButton.addEventListener('click', () => close(true));
+  link.addEventListener('click', () => close());
+  document.addEventListener('click', event => {
+    if (!note.contains(event.target) && !event.target.closest('.itinerary-term')) close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && active) {
+      event.preventDefault();
+      close(true);
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (active && !note.contains(event.target) && event.target !== active) close();
+  });
+  window.addEventListener('scroll', position, {passive: true});
+  window.addEventListener('resize', position);
+})();
+</script>
+
 <script>
 (() => {
   function departureState(now) {
