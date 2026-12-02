@@ -567,13 +567,36 @@ drawMap();
 .section-body[hidden]{display:none!important}
 .section-collapsed>.section-title>.action,.section-collapsed>.section-title>.fuel-refresh{display:none}
 .section-collapsed{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.jump-return{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;min-height:44px;padding:8px 16px;border:1px solid #a2b6a7;border-radius:24px;background:#173d33;color:#faf8f0;font:inherit;font-weight:650;box-shadow:0 4px 18px #17332c35;cursor:pointer}
+.jump-return[hidden]{display:none}
+.jump-return:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 @media(max-width:680px){.section-toggle{gap:9px}.section-toggle-icon{width:22px;height:22px}}
 @media print{.section-body[hidden]{display:block!important}.section-toggle-icon{display:none}.section-collapsed>.section-title>.action{display:inline-flex}.section-collapsed{padding-bottom:0;border-bottom:0}}
+@media print{.jump-return{display:none}}
 </style>
+<button class="jump-return" type="button" hidden><span aria-hidden="true">↶</span> 返回刚才位置</button>
 <script>
 (() => {
   const ids = ['route', 'days', 'stays', 'reservations', 'safety', 'flight', 'budget', 'fuel'];
   const sections = new Map();
+  const returnButton = document.querySelector('.jump-return');
+  const header = document.querySelector('.nav');
+  let lastJump;
+  let returning;
+  let skipHash;
+
+  function clearJump() {
+    lastJump = null;
+    returnButton.hidden = true;
+  }
+
+  function restorePosition(origin) {
+    const top = origin.reference?.getClientRects().length
+      ? window.scrollY + origin.reference.getBoundingClientRect().top - origin.offset
+      : origin.top;
+    origin.focus?.focus({preventScroll: true});
+    window.scrollTo({top, left: origin.left, behavior:'instant'});
+  }
   function setExpanded(section, expanded) {
     const state = sections.get(section.id);
     if (!state) return;
@@ -618,28 +641,95 @@ drawMap();
     setExpanded(section, id !== 'fuel');
     button.addEventListener('click', () => setExpanded(section, body.hidden));
   }
-  function revealHash(hash, scroll) {
-    if (!hash || hash === '#') return;
-    let target;
-    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
-    const section = target?.closest('section[data-collapsible]');
-    if (!section) return;
-    setExpanded(section, true);
-    if (scroll) requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+  function hashTarget(hash) {
+    try { return document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return null; }
   }
+
+  function expandTarget(target) {
+    const section = target.closest('section[data-collapsible]');
+    if (section) setExpanded(section, true);
+  }
+
+  function revealHash(hash) {
+    const target = hashTarget(hash);
+    if (!target) return;
+    expandTarget(target);
+    requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+  }
+
   document.addEventListener('click', event => {
     const anchor = event.target.closest('a[href]');
-    if (!anchor || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || anchor.target === '_blank') return;
+    if (!anchor || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if ((anchor.target && anchor.target !== '_self') || anchor.hasAttribute('download')) return;
     const url = new URL(anchor.href, location.href);
-    if (url.origin === location.origin && url.pathname === location.pathname) revealHash(url.hash, true);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || !url.hash) return;
+    const target = hashTarget(url.hash);
+    if (!target) return;
+
+    const focus = anchor.closest('#itinerary-note')
+      ? document.querySelector('.itinerary-term[aria-expanded="true"]')
+      : anchor;
+    const reference = header.contains(anchor)
+      ? document.elementFromPoint(document.documentElement.clientWidth / 2, header.getBoundingClientRect().bottom + 10)?.closest('main *')
+      : focus;
+    const origin = {
+      top: window.scrollY,
+      left: window.scrollX,
+      reference,
+      offset: reference?.getBoundingClientRect().top,
+      focus,
+      pushed: url.hash !== location.hash
+    };
+
+    event.preventDefault();
+    if (origin.pushed) history.pushState(null, '', url.hash);
+    expandTarget(target);
+    target.scrollIntoView({block:'start', behavior:'instant'});
+    if (Math.abs(window.scrollY - origin.top) > 2) {
+      lastJump = origin;
+      returnButton.hidden = false;
+    } else if (origin.pushed) {
+      clearJump();
+    }
   }, true);
-  window.addEventListener('hashchange', () => revealHash(location.hash, true));
+
+  returnButton.addEventListener('click', () => {
+    const origin = lastJump;
+    if (!origin) return;
+    clearJump();
+    if (origin.pushed) {
+      returning = origin;
+      history.back();
+    } else {
+      restorePosition(origin);
+    }
+  });
+
+  window.addEventListener('popstate', () => {
+    clearJump();
+    if (!returning) return;
+    const origin = returning;
+    returning = null;
+    skipHash = location.hash;
+    requestAnimationFrame(() => {
+      skipHash = undefined;
+      restorePosition(origin);
+    });
+  });
+  window.addEventListener('hashchange', () => {
+    if (location.hash === skipHash) return;
+    clearJump();
+    revealHash(location.hash);
+  });
   // Browser back/forward cache must not restore a previously collapsed view.
   window.addEventListener('pageshow', event => {
-    if (event.persisted) for (const id of ids) setExpanded(document.getElementById(id), id !== 'fuel');
-    if (location.hash !== '#fuel') revealHash(location.hash, true);
+    if (event.persisted) {
+      clearJump();
+      for (const section of sections.keys()) setExpanded(document.getElementById(section), section !== 'fuel');
+    }
+    if (location.hash !== '#fuel') revealHash(location.hash);
   });
-  if (location.hash !== '#fuel') revealHash(location.hash, true);
+  if (location.hash !== '#fuel') revealHash(location.hash);
 })();
 </script>
 
