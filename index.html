@@ -93,6 +93,29 @@ section{margin-bottom:63px}.section-title{display:flex;align-items:end;justify-c
 @media(max-width:680px){.poi-grid{grid-template-columns:1fr;gap:20px}.poi-photo img{height:240px}.poi-content{padding:20px}.poi-content h3{font-size:25px}.booking-note{padding:17px}.nav .wrap{gap:8px}.nav nav{gap:9px}.nav strong{font-size:11px}.nav a{font-size:12px}}
 @media print{.poi-grid{display:block}.poi-card{margin-bottom:20px;break-inside:avoid}.poi-jump{display:none}}
 </style><style>
+.reservation-screenshot{margin:16px 0;padding:12px 14px;border:1px dashed #91ab98;border-radius:13px;background:#f1f4eb}
+.reservation-screenshot-head,.reservation-screenshot-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reservation-screenshot-head{justify-content:space-between}
+.reservation-screenshot-head strong{font-size:15px;color:var(--ink)}
+.reservation-screenshot button,.reservation-screenshot-dialog button{font:inherit;cursor:pointer}
+.reservation-screenshot button[hidden],.reservation-screenshot input[hidden]{display:none}
+.reservation-screenshot button:disabled{opacity:.55;cursor:wait}
+.reservation-screenshot-actions button{min-height:36px;padding:3px 11px;border:1px solid #91ab98;border-radius:18px;background:var(--white);color:var(--green);font-size:13px;font-weight:650}
+.reservation-screenshot [type=button]:focus-visible,.reservation-screenshot-dialog button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.reservation-screenshot-preview{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:6px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--green);text-align:left}
+.reservation-screenshot-preview img{display:block;width:80px;height:58px;object-fit:contain;border-radius:5px;background:#eeefe8}
+.reservation-screenshot-preview span,.reservation-screenshot .reservation-screenshot-status{font-size:13px}
+.reservation-screenshot .reservation-screenshot-status{margin:5px 0 0;color:var(--muted)}
+.reservation-screenshot .reservation-screenshot-status:empty{display:none}
+.reservation-screenshot-dialog{width:min(900px,calc(100% - 20px));max-height:calc(100% - 24px);padding:0;border:1px solid var(--line);border-radius:15px;background:var(--white);color:var(--ink)}
+.reservation-screenshot-dialog::backdrop{background:#101b17d9}
+.reservation-screenshot-dialog header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;background:var(--white)}
+.reservation-screenshot-dialog h2{font-size:16px;margin:0}
+.reservation-screenshot-dialog button{min-height:36px;min-width:36px;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--green)}
+.reservation-screenshot-dialog img{display:block;max-width:100%;height:auto;margin-inline:auto}
+@media print{.reservation-screenshot,.reservation-screenshot-dialog{display:none!important}}
+</style>
+<style>
 .safety-emergency,.safety-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .safety-emergency{background:#173d33;color:#faf8f0;border-radius:18px;padding:24px;gap:24px}
 .safety-emergency>div+div{border-left:1px solid #ffffff35;padding-left:24px}
@@ -295,7 +318,105 @@ section{margin-bottom:63px}.section-title{display:flex;align-items:end;justify-c
 <dl class="stay-facts"><div><dt>地理位置</dt><dd>Rua das Janelas Verdes 130, 1200-690 Lisboa，位于 Estrela 历史街区，紧邻国家古代艺术博物馆。</dd></div><div><dt>停车场</dt><dd>希尔顿官网显示无自助及代客停车，携程列私人停车 €25 / 天。两边信息有出入，建议先向酒店确认车库地址、是否需预约和实际费用。酒店电话 +351 21 150 6110。</dd></div><div><dt>出行便利</dt><dd>附近有公交和电车，希尔顿官网列距热罗尼莫斯修道院约 4 公里。1/22 可上午游贝伦区，下午自驾去罗卡角。</dd></div><div><dt>入住与配套</dt><dd>15:00 入住、12:00 退房，设餐厅、酒吧、健身房。</dd></div></dl><div class="stay-links"><a class="stay-book" href="https://hotels.ctrip.com/hotels/80857436.html?checkin=2027-01-21&checkout=2027-01-23&adult=2&crn=1" target="_blank" rel="noopener">携程查看房型与报价 ↗</a><a class="" href="https://www.hilton.com/en/hotels/lisemqq-the-emerald-house-lisbon/hotel-info/" target="_blank" rel="noopener">酒店官网 / 设施 ↗</a><a class="" href="https://www.hilton.com/en/hotels/lisemqq-the-emerald-house-lisbon/gallery/" target="_blank" rel="noopener">官方图库 ↗</a><a class="" href="https://www.google.com/maps/search/?api=1&query=The%20Emerald%20House%20Lisbon%2C%20Curio%20Collection%20by%20Hilton" target="_blank" rel="noopener">地图位置 ↗</a></div></div></article><article class="stay-card" id="stay-madrid"><header class="stay-top"><div><span class="stay-city">05 / 马德里 · 连住 2 晚</span><h3>VP 都市梦想酒店</h3><p>VP SOGNIO Metropolitano · VP Hotels</p></div><div class="stay-dates">1 月 23 日入住<br>1 月 25 日退房<small>2027 · 1 间 / 2 位成人</small></div></header>
 <div class="stay-photos"><figure><img src="madrid-exterior.jpg" alt="VP 都市梦想酒店外观" loading="lazy"><figcaption>酒店外观 · 酒店官方图片</figcaption></figure><figure><img src="madrid-room.jpg" alt="高级客房 · Superior" loading="lazy"><figcaption>高级客房 · 酒店官方图片</figcaption></figure></div><div class="stay-body"><div class="stay-room"><span class="stay-label">已选房型</span><h4>高级客房 · Superior</h4><p>30 m² · 2 人入住 · 携程标注 1 张 1.31 米双人床，有窗、禁烟</p></div>
 <div class="stay-price"><div><span class="stay-label">2 晚总价 · 无早不可取消 · 携程含税 / 费</span><strong>¥2,275<small> / 间 · 2 晚</small></strong><span>每晚均价 ¥1,138 / 间</span></div><p>两晚总价取自携程截图，本次网页核对均价相同。在线付、立即确认，截图注明至少提前 2 天预订。最终金额以结算页为准。</p></div>
-<dl class="stay-facts"><div><dt>地理位置</dt><dd>Avenida de la Reina Victoria 12, Madrid，位于 Tetuán 区。携程标注距 Cuatro Caminos 地铁站步行约 120 米。</dd></div><div><dt>停车场</dt><dd>酒店官网确认有自有车库，可直达酒店，充电位需视供应情况。携程列停车参考价 €25 / 天，按 2 天预留 €50，建议向酒店核对车库入口、限高和入退场计费。电话 +34 911 83 18 10。</dd></div><div><dt>出行便利</dt><dd>1/24 可把车留在酒店，搭地铁去太阳门广场，再步行去王宫。1/25 早上退房后直接驾车前往巴塞罗那机场。</dd></div><div><dt>入住与配套</dt><dd>15:00 入住、12:00 退房。官网介绍高级客房有休息区、咖啡机，并将床描述为 King Bed，另列沙发床；与携程床宽标注不同，介意床宽可订前联系酒店。</dd></div></dl><div class="stay-links"><a class="stay-book" href="https://hotels.ctrip.com/hotels/751870.html?checkin=2027-01-23&checkout=2027-01-25&adult=2&crn=1" target="_blank" rel="noopener">携程查看房型与报价 ↗</a><a class="" href="https://www.metropolitano-hotel.com/en/hotel-services-parking-madrid/" target="_blank" rel="noopener">酒店官网 / 设施 ↗</a><a class="" href="https://www.metropolitano-hotel.com/en/4-star-hotel-rooms-castellana-madrid/superior-49501/" target="_blank" rel="noopener">官方房型 ↗</a><a class="" href="https://www.google.com/maps/search/?api=1&query=VP%20SOGNIO%20Metropolitano" target="_blank" rel="noopener">地图位置 ↗</a></div></div></article><p class="stay-source">五城住宿共 11 晚。各酒店停车费单独计算。</p></section><section id="reservations"><div class="section-title"><div><span class="eyebrow">BOOK BEFORE YOU GO</span><h2>景点与餐厅预约</h2></div><p>7 个景点 · 官方入口集中查</p></div><div class="booking-note"><strong>先看两人总价，再选预约时段。</strong>票价及免费规则核对于 2026/11/26，均为官方当前公开标准；2027 年 1 月的价格、开放及余票以选日页面为准，未代为预订。下列日期为按现有路线给出的建议，不代表已经有票。西班牙与葡萄牙均用当地时间，葡萄牙比西班牙慢 1 小时。优惠票仅在本人符合资格并有证明时使用。</div><nav class="poi-jump" aria-label="景点快速定位"><a href="#poi-alhambra">阿尔罕布拉宫</a><a href="#poi-sagrada">圣家堂</a><a href="#poi-barcelona-cathedral">巴塞罗那大教堂</a><a href="#poi-seville-alcazar">塞维利亚皇宫</a><a href="#poi-seville-cathedral">塞维利亚大教堂</a><a href="#poi-jeronimos">热罗尼莫斯修道院</a><a href="#poi-madrid-palace">马德里王宫</a></nav><div class="poi-grid"><article class="poi-card" id="poi-alhambra"><figure class="poi-photo"><img src="photo-5.jpg" alt="阿尔罕布拉宫外观" loading="lazy"><figcaption><a class="" href="https://commons.wikimedia.org/wiki/File:Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg" target="_blank" rel="noopener">Jebulon · CC0 · 图片来源及许可</a></figcaption></figure><div class="poi-content"><div class="poi-when">1/18 周一 · 建议上午 · 留 3–4 小时</div><h3>阿尔罕布拉宫 <small class="poi-city">格拉纳达</small></h3><p class="poi-en">Alhambra · Granada</p><div class="poi-price"><span>两位成人合计</span><strong>€44.54</strong><span>€22.27 / 人 · 两位成人 General 日间通票</span><p>网上服务费另计。按官方价目表计算；英文票页金额与价目表存在差异，实际以选日结算为准。</p></div><dl><div class="poi-free"><dt>是否有免费时段</dt><dd>无面向所有普通成人的固定免费核心宫殿时段。部分公共区域可免费进入，不能替代纳斯瑞德宫、Generalife 等收费参观。优惠或免费资格需官方证明。</dd></div><div><dt>参观重点</dt><dd>纳斯瑞德宫、狮子庭院、Alcazaba 堡垒和 Generalife 花园；选含 Nasrid Palaces 的 Alhambra General。</dd></div><div><dt>注意事项与本次安排</dt><dd>纳斯瑞德宫有独立入场时间，务必按票面时段到达；携带购票时登记的护照原件。冬季园区 08:30–18:00；原则上不可改退。建议提前约 30 分钟到入口，另留园区内步行时间。</dd></div></dl><div class="poi-links"><a class="poi-book" href="https://tickets.alhambra-patronato.es/en/producto/alhambra-general/" target="_blank" rel="noopener">官方预约 / 购票</a><a class="" href="https://www.alhambra-patronato.es/visitar/horarios-y-tarifas" target="_blank" rel="noopener">官网价格与开放信息</a><a class="" href="https://tickets.alhambra-patronato.es/en/producto/alhambra-general/" target="_blank" rel="noopener">购票与证件规则</a></div></div></article><article class="poi-card" id="poi-sagrada"><figure class="poi-photo"><img src="photo-6.jpg" alt="圣家堂外观" loading="lazy"><figcaption><a class="" href="https://commons.wikimedia.org/wiki/File:SF_maig_2_cropped.jpg" target="_blank" rel="noopener">Canaan · CC BY-SA 4.0 · 图片来源及许可</a></figcaption></figure><div class="poi-content"><div class="poi-when">1/14 周四 · 建议下午 · 留 1.5–2 小时</div><h3>圣家堂 <small class="poi-city">巴塞罗那</small></h3><p class="poi-en">Sagrada Família · Barcelona</p><div class="poi-price"><span>两位成人合计</span><strong>€52</strong><span>€26 / 人 · 基础票含 App 语音导览</span><p>登塔票 €36 / 人，两人 €72；基础票不含塔楼。</p></div><dl><div class="poi-free"><dt>是否有免费时段</dt><dd>周日及规定宗教节日 09:00、周六 20:00 的国际弥撒免费，名额有限，属于宗教礼仪而非自由观光。1/16 周六晚可按安道尔返程情况考虑，不建议为赶弥撒压缩返程余量。</dd></div><div><dt>参观重点</dt><dd>诞生立面、受难立面、树状立柱和彩窗光线；基础票含教堂及博物馆，塔楼需另选票种。</dd></div><div><dt>注意事项与本次安排</dt><dd>按预约时间入场；提前下载官方 App、带耳机并充足电。穿着得体、尊重礼拜。1/14 为航班抵达日，预约需留入境和交通余量；本页日期是建议，尚未锁定时段。</dd></div></dl><div class="poi-links"><a class="poi-book" href="https://tickets.sagradafamilia.org/en/1-individual/4375-sagrada-familia" target="_blank" rel="noopener">官方预约 / 购票</a><a class="" href="https://sagradafamilia.org/en/prices" target="_blank" rel="noopener">官网价格与开放信息</a><a class="" href="https://sagradafamilia.org/en/worship-at-the-basilica" target="_blank" rel="noopener">免费弥撒官方说明</a><a class="" href="https://sagradafamilia.org/en/sagrada-familia-ticket" target="_blank" rel="noopener">基础票范围</a></div></div></article><article class="poi-card" id="poi-barcelona-cathedral"><figure class="poi-photo"><img src="photo-7.jpg" alt="巴塞罗那大教堂外观" loading="lazy"><figcaption><a class="" href="https://commons.wikimedia.org/wiki/File:Barcelona_Cathedral_Saint_Eulalia.jpg" target="_blank" rel="noopener">Fernando · CC BY-SA 4.0 · 图片来源及许可</a></figcaption></figure><div class="poi-content"><div class="poi-when">1/14 周四 · 可与哥特区连游 · 留 1–1.5 小时</div><h3>巴塞罗那大教堂 <small class="poi-city">巴塞罗那</small></h3><p class="poi-en">Catedral de Barcelona</p><div class="poi-price"><span>两位成人合计</span><strong>€32</strong><span>€16 / 人 · 普通个人观光票</span><p>以官方所选票种包含的屋顶、唱诗班等区域为准；不使用团体票价计算。</p></div><dl><div class="poi-free"><dt>是否有免费时段</dt><dd>官网未公布面向普通游客的固定免费完整观光时段。礼拜和祈祷按宗教时间表安排，参拜请遵从当天指引；不要把参拜通道当作免费屋顶或完整观光票。</dd></div><div><dt>参观重点</dt><dd>哥特式教堂、回廊与白鹅、唱诗班席，以及屋顶城市视野；位于哥特区，步行串联老城很方便。</dd></div><div><dt>注意事项与本次安排</dt><dd>工作日观光 09:30–18:30，17:45 停止入场；周六及周日时间不同。宗教活动和局部维修可能限制区域。穿着得体，入场前核对具体参观范围。</dd></div></dl><div class="poi-links"><a class="poi-book" href="https://tickets.catedralbcn.org/es-ES/1588-web-online" target="_blank" rel="noopener">官方预约 / 购票</a><a class="" href="https://catedralbcn.org/es/visita-turistica/horarios-visita-turistica/" target="_blank" rel="noopener">官网价格与开放信息</a><a class="" href="https://catedralbcn.org/es/culto-y-oracion/misas/" target="_blank" rel="noopener">弥撒时间表</a><a class="" href="https://catedralbcn.org/es/visita-turistica/espacios-visitables/" target="_blank" rel="noopener">可参观区域</a></div></div></article><article class="poi-card" id="poi-seville-alcazar"><figure class="poi-photo"><img src="photo-8.jpg" alt="塞维利亚皇宫外观" loading="lazy"><figcaption><a class="" href="https://commons.wikimedia.org/wiki/File:Sevilla-2-2_%2848040287512%29-edit.jpg" target="_blank" rel="noopener">Ajay Suresh from New York, NY, USA. Edited by MenkinAlRire · CC BY 2.0 · 图片来源及许可</a></figcaption></figure><div class="poi-content"><div class="poi-when">1/20 周三 · 建议上午 · 留 2–3 小时</div><h3>塞维利亚皇宫 <small class="poi-city">塞维利亚</small></h3><p class="poi-en">Real Alcázar de Sevilla</p><div class="poi-price"><span>两位成人合计</span><strong>€31</strong><span>€15.50 / 人 · 普通宫殿与花园票</span><p>网上管理费以结算为准。Cuarto Real Alto 王室上层房间另加 €5.50 / 人，须选对应票种。</p></div><dl><div class="poi-free"><dt>是否有免费时段</dt><dd>官方设 Lunes Gratuito 周一免费票，仍需提前取得实名票，是否有位及具体时段以日历为准。本次塞维利亚停留 1/19–21，主要游览日是周三，赶不上周一免费。</dd></div><div><dt>参观重点</dt><dd>佩德罗一世宫殿外立面、少女庭院、穆德哈尔装饰与花园。普通票不含 Cuarto Real Alto。</dd></div><div><dt>注意事项与本次安排</dt><dd>必须带与实名票一致的护照。冬季参观时段至 17:00、17:45 开始清场；天气可能导致花园关闭。普通购票不接受改退；按票面时间到狮子门入场。</dd></div></dl><div class="poi-links"><a class="poi-book" href="https://alcazardesevilla.infoticketing.com/es" target="_blank" rel="noopener">官方预约 / 购票</a><a class="" href="https://alcazarsevilla.org/prepara-la-visita/" target="_blank" rel="noopener">官网价格与开放信息</a><a class="" href="https://alcazardesevilla.infoticketing.com/es/entradas/lunes-gratuito-visita-real-alcazar" target="_blank" rel="noopener">周一免费票入口</a></div></div></article><article class="poi-card" id="poi-seville-cathedral"><figure class="poi-photo"><img src="photo-9.jpg" alt="塞维利亚大教堂外观" loading="lazy"><figcaption><a class="" href="https://commons.wikimedia.org/wiki/File:Sevilla_Cathedral_-_Southeast.jpg" target="_blank" rel="noopener">Ingo Mehling · CC BY-SA 4.0 · 图片来源及许可</a></figcaption></figure><div class="poi-content"><div class="poi-when">1/20 周三 · 建议下午 · 留 1.5–2 小时</div><h3>塞维利亚大教堂 <small class="poi-city">塞维利亚</small></h3><p class="poi-en">Catedral de Sevilla & La Giralda</p><div class="poi-price"><span>两位成人合计</span><strong>€26</strong><span>€13 / 人 · 官网在线基础票价</span><p>官网另列网上管理费 €1 / 票，预留两人约 €28；柜台基础票 €14 / 人。导览设备另计。</p></div><dl><div class="poi-free"><dt>是否有免费时段</dt><dd>目前官网列周日公共免费参观：视礼仪日程，17:00 起在 Puerta del Príncipe 现场领取，限额。本次计划周三参观，不适用。勿照搬旧攻略的周一免费规则。</dd></div><div><dt>参观重点</dt><dd>哥特式大厅、主祭坛、哥伦布墓及吉拉尔达塔；普通票包含 El Salvador 教堂。</dd></div><div><dt>注意事项与本次安排</dt><dd>官网提示参观先从吉拉尔达塔开始，塔楼单独控制人数；网上游客从 Puerta del Lagarto 进入。周一至周六 10:45–18:00，售票至 17:00；当天宗教活动可调整开放。</dd></div></dl><div class="poi-links"><a class="poi-book" href="https://catedraldesevilla.servitickets.es/" target="_blank" rel="noopener">官方预约 / 购票</a><a class="" href="https://www.catedraldesevilla.es/visita-cultural/horarios-y-tarifas/" target="_blank" rel="noopener">官网价格与开放信息</a><a class="" href="https://www.catedraldesevilla.es/como-visitar-la-catedral-de-sevilla-horarios-duracion-accesos-y-recomendaciones/" target="_blank" rel="noopener">官方参观建议</a></div></div></article><article class="poi-card" id="poi-jeronimos"><figure class="poi-photo"><img src="photo-10.jpg" alt="热罗尼莫斯修道院外观" loading="lazy"><figcaption><a class="" href="https://commons.wikimedia.org/wiki/File:1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg" target="_blank" rel="noopener">Holger Uwe Schmitt · CC BY-SA 4.0 · 图片来源及许可</a></figcaption></figure><div class="poi-content"><div class="poi-when">1/22 周五上午 · 下午再去罗卡角 · 留 1.5–2 小时</div><h3>热罗尼莫斯修道院 <small class="poi-city">里斯本</small></h3><p class="poi-en">Mosteiro dos Jerónimos · Lisboa</p><div class="poi-price"><span>两位成人合计</span><strong>€38.22</strong><span>€19.11 / 人 · 官方网上标准票含服务费显示价</span><p>门票面值 €18 / 人，两人 €36；官方在线票页标准上限显示 €19.11。选日选票后的结算金额为准。</p></div><dl><div class="poi-free"><dt>是否有免费时段</dt><dd>教堂部分可免费进入，收费回廊不包含在教堂免费范围内。Acesso 52 适用于葡萄牙国民及居民，不适用于一般外国游客；儿童等其他免费资格需证明。</dd></div><div><dt>参观重点</dt><dd>曼努埃尔式外立面和双层回廊；教堂与回廊分开管理、分开排队，想看回廊要买 Claustro 票。</dd></div><div><dt>注意事项与本次安排</dt><dd>周一闭馆。回廊周二至周日 09:30–17:30，17:00 最后入场；教堂周二至周六 10:30–17:00。购票后仍需接受安检及容量安排。1/22 上午安排贝伦区，下午前往罗卡角。</dd></div></dl><div class="poi-links"><a class="poi-book" href="https://mmp.bymeoblueticket.pt/pt/event/14759/mosteiro-dos-jeronimos-claustro" target="_blank" rel="noopener">官方预约 / 购票</a><a class="" href="https://mosteirojeronimos.torrebelem.gov.pt/pt/visitar" target="_blank" rel="noopener">官网价格与开放信息</a><a class="" href="https://mosteirojeronimos.torrebelem.gov.pt/regulamento-interno" target="_blank" rel="noopener">免费教堂与入场规则</a></div></div></article><article class="poi-card" id="poi-madrid-palace"><figure class="poi-photo"><img src="photo-11.jpg" alt="马德里王宫外观" loading="lazy"><figcaption><a class="" href="https://commons.wikimedia.org/wiki/File:Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg" target="_blank" rel="noopener">Tim Adams · CC BY-SA 4.0 · 图片来源及许可</a></figcaption></figure><div class="poi-content"><div class="poi-when">1/24 周日 · 建议上午 · 留 1.5–2 小时</div><h3>马德里王宫 <small class="poi-city">马德里</small></h3><p class="poi-en">Palacio Real de Madrid</p><div class="poi-price"><span>两位成人合计</span><strong>€36</strong><span>€18 / 人 · Visita Libre 自助参观</span><p>语音导览、官方讲解、皇家厨房及皇家收藏馆组合票另计。</p></div><dl><div class="poi-free"><dt>是否有免费时段</dt><dd>冬季周一至周四 16:00–18:00（最后入场 17:00）有资格限定免费时段：欧盟相关国籍／居留／工作许可或伊比利亚美洲国籍等。仅持中国护照的普通游客不能据此免费；本次周日也不适用。</dd></div><div><dt>参观重点</dt><dd>宫殿主楼、礼仪厅室与建筑装饰；具体开放路线随王室活动和维修调整。</dd></div><div><dt>注意事项与本次安排</dt><dd>周日 10:00–16:00、15:00 最后入场，比平日更早关门。可能因官方活动临时关闭；避免携带大包和行李。1/25 是长途驾车回巴塞罗那机场日，王宫建议放在 1/24。</dd></div></dl><div class="poi-links"><a class="poi-book" href="https://tickets.patrimonionacional.es/es/tickets/palacio-real-de-madrid" target="_blank" rel="noopener">官方预约 / 购票</a><a class="" href="https://www.patrimonionacional.es/visita/palacio-real-de-madrid" target="_blank" rel="noopener">官网价格与开放信息</a><a class="" href="https://www.patrimonionacional.es/tarifa-gratuita-0" target="_blank" rel="noopener">免费资格详细说明</a></div></div></article></div><article class="restaurant-pending"><h3>餐厅预约 · 待补充店名</h3><p>你目前列出的 7 处均为景点。餐厅位置已保留，后续补充店名后加入官方订位入口、地址、营业日、人均价格、订金及取消要求。</p></article></section><section id="safety">
+<dl class="stay-facts"><div><dt>地理位置</dt><dd>Avenida de la Reina Victoria 12, Madrid，位于 Tetuán 区。携程标注距 Cuatro Caminos 地铁站步行约 120 米。</dd></div><div><dt>停车场</dt><dd>酒店官网确认有自有车库，可直达酒店，充电位需视供应情况。携程列停车参考价 €25 / 天，按 2 天预留 €50，建议向酒店核对车库入口、限高和入退场计费。电话 +34 911 83 18 10。</dd></div><div><dt>出行便利</dt><dd>1/24 可把车留在酒店，搭地铁去太阳门广场，再步行去王宫。1/25 早上退房后直接驾车前往巴塞罗那机场。</dd></div><div><dt>入住与配套</dt><dd>15:00 入住、12:00 退房。官网介绍高级客房有休息区、咖啡机，并将床描述为 King Bed，另列沙发床；与携程床宽标注不同，介意床宽可订前联系酒店。</dd></div></dl><div class="stay-links"><a class="stay-book" href="https://hotels.ctrip.com/hotels/751870.html?checkin=2027-01-23&checkout=2027-01-25&adult=2&crn=1" target="_blank" rel="noopener">携程查看房型与报价 ↗</a><a class="" href="https://www.metropolitano-hotel.com/en/hotel-services-parking-madrid/" target="_blank" rel="noopener">酒店官网 / 设施 ↗</a><a class="" href="https://www.metropolitano-hotel.com/en/4-star-hotel-rooms-castellana-madrid/superior-49501/" target="_blank" rel="noopener">官方房型 ↗</a><a class="" href="https://www.google.com/maps/search/?api=1&query=VP%20SOGNIO%20Metropolitano" target="_blank" rel="noopener">地图位置 ↗</a></div></div></article><p class="stay-source">五城住宿共 11 晚。各酒店停车费单独计算。</p></section><section id="reservations"><div class="section-title"><div><span class="eyebrow">BOOK BEFORE YOU GO</span><h2>景点与餐厅预约</h2></div><p>7 个景点 · 官方入口集中查</p></div><div class="booking-note"><strong>先看两人总价，再选预约时段。</strong>票价及免费规则核对于 2026/11/26，均为官方当前公开标准；2027 年 1 月的价格、开放及余票以选日页面为准，未代为预订。下列日期为按现有路线给出的建议，不代表已经有票。西班牙与葡萄牙均用当地时间，葡萄牙比西班牙慢 1 小时。优惠票仅在本人符合资格并有证明时使用。</div><nav class="poi-jump" aria-label="景点快速定位"><a href="#poi-alhambra">阿尔罕布拉宫</a><a href="#poi-sagrada">圣家堂</a><a href="#poi-barcelona-cathedral">巴塞罗那大教堂</a><a href="#poi-seville-alcazar">塞维利亚皇宫</a><a href="#poi-seville-cathedral">塞维利亚大教堂</a><a href="#poi-jeronimos">热罗尼莫斯修道院</a><a href="#poi-madrid-palace">马德里王宫</a></nav><div class="poi-grid"><article class="poi-card" id="poi-alhambra"><figure class="poi-photo"><img src="photo-5.jpg" alt="阿尔罕布拉宫外观" loading="lazy"><figcaption><a class="" href="https://commons.wikimedia.org/wiki/File:Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg" target="_blank" rel="noopener">Jebulon · CC0 · 图片来源及许可</a></figcaption></figure><div class="poi-content"><div class="poi-when">1/18 周一 · 建议上午 · 留 3–4 小时</div><h3>阿尔罕布拉宫 <small class="poi-city">格拉纳达</small></h3><p class="poi-en">Alhambra · Granada</p><div class="poi-price"><span>两位成人合计</span><strong>€44.54</strong><span>€22.27 / 人 · 两位成人 General 日间通票</span><p>网上服务费另计。按官方价目表计算；英文票页金额与价目表存在差异，实际以选日结算为准。</p></div><div class="reservation-screenshot">
+  <div class="reservation-screenshot-head">
+    <strong>预约截图</strong>
+    <div class="reservation-screenshot-actions">
+      <input type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <button type="button" class="reservation-screenshot-choose" disabled>上传截图</button>
+      <button type="button" class="reservation-screenshot-remove" hidden>删除</button>
+    </div>
+  </div>
+  <button type="button" class="reservation-screenshot-preview" aria-haspopup="dialog" hidden>
+    <img alt="" loading="lazy" decoding="async">
+    <span>查看大图</span>
+  </button>
+  <p class="reservation-screenshot-status" role="status">正在读取预约截图…</p>
+</div><dl><div class="poi-free"><dt>是否有免费时段</dt><dd>无面向所有普通成人的固定免费核心宫殿时段。部分公共区域可免费进入，不能替代纳斯瑞德宫、Generalife 等收费参观。优惠或免费资格需官方证明。</dd></div><div><dt>参观重点</dt><dd>纳斯瑞德宫、狮子庭院、Alcazaba 堡垒和 Generalife 花园；选含 Nasrid Palaces 的 Alhambra General。</dd></div><div><dt>注意事项与本次安排</dt><dd>纳斯瑞德宫有独立入场时间，务必按票面时段到达；携带购票时登记的护照原件。冬季园区 08:30–18:00；原则上不可改退。建议提前约 30 分钟到入口，另留园区内步行时间。</dd></div></dl><div class="poi-links"><a class="poi-book" href="https://tickets.alhambra-patronato.es/en/producto/alhambra-general/" target="_blank" rel="noopener">官方预约 / 购票</a><a class="" href="https://www.alhambra-patronato.es/visitar/horarios-y-tarifas" target="_blank" rel="noopener">官网价格与开放信息</a><a class="" href="https://tickets.alhambra-patronato.es/en/producto/alhambra-general/" target="_blank" rel="noopener">购票与证件规则</a></div></div></article><article class="poi-card" id="poi-sagrada"><figure class="poi-photo"><img src="photo-6.jpg" alt="圣家堂外观" loading="lazy"><figcaption><a class="" href="https://commons.wikimedia.org/wiki/File:SF_maig_2_cropped.jpg" target="_blank" rel="noopener">Canaan · CC BY-SA 4.0 · 图片来源及许可</a></figcaption></figure><div class="poi-content"><div class="poi-when">1/14 周四 · 建议下午 · 留 1.5–2 小时</div><h3>圣家堂 <small class="poi-city">巴塞罗那</small></h3><p class="poi-en">Sagrada Família · Barcelona</p><div class="poi-price"><span>两位成人合计</span><strong>€52</strong><span>€26 / 人 · 基础票含 App 语音导览</span><p>登塔票 €36 / 人，两人 €72；基础票不含塔楼。</p></div><div class="reservation-screenshot">
+  <div class="reservation-screenshot-head">
+    <strong>预约截图</strong>
+    <div class="reservation-screenshot-actions">
+      <input type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <button type="button" class="reservation-screenshot-choose" disabled>上传截图</button>
+      <button type="button" class="reservation-screenshot-remove" hidden>删除</button>
+    </div>
+  </div>
+  <button type="button" class="reservation-screenshot-preview" aria-haspopup="dialog" hidden>
+    <img alt="" loading="lazy" decoding="async">
+    <span>查看大图</span>
+  </button>
+  <p class="reservation-screenshot-status" role="status">正在读取预约截图…</p>
+</div><dl><div class="poi-free"><dt>是否有免费时段</dt><dd>周日及规定宗教节日 09:00、周六 20:00 的国际弥撒免费，名额有限，属于宗教礼仪而非自由观光。1/16 周六晚可按安道尔返程情况考虑，不建议为赶弥撒压缩返程余量。</dd></div><div><dt>参观重点</dt><dd>诞生立面、受难立面、树状立柱和彩窗光线；基础票含教堂及博物馆，塔楼需另选票种。</dd></div><div><dt>注意事项与本次安排</dt><dd>按预约时间入场；提前下载官方 App、带耳机并充足电。穿着得体、尊重礼拜。1/14 为航班抵达日，预约需留入境和交通余量；本页日期是建议，尚未锁定时段。</dd></div></dl><div class="poi-links"><a class="poi-book" href="https://tickets.sagradafamilia.org/en/1-individual/4375-sagrada-familia" target="_blank" rel="noopener">官方预约 / 购票</a><a class="" href="https://sagradafamilia.org/en/prices" target="_blank" rel="noopener">官网价格与开放信息</a><a class="" href="https://sagradafamilia.org/en/worship-at-the-basilica" target="_blank" rel="noopener">免费弥撒官方说明</a><a class="" href="https://sagradafamilia.org/en/sagrada-familia-ticket" target="_blank" rel="noopener">基础票范围</a></div></div></article><article class="poi-card" id="poi-barcelona-cathedral"><figure class="poi-photo"><img src="photo-7.jpg" alt="巴塞罗那大教堂外观" loading="lazy"><figcaption><a class="" href="https://commons.wikimedia.org/wiki/File:Barcelona_Cathedral_Saint_Eulalia.jpg" target="_blank" rel="noopener">Fernando · CC BY-SA 4.0 · 图片来源及许可</a></figcaption></figure><div class="poi-content"><div class="poi-when">1/14 周四 · 可与哥特区连游 · 留 1–1.5 小时</div><h3>巴塞罗那大教堂 <small class="poi-city">巴塞罗那</small></h3><p class="poi-en">Catedral de Barcelona</p><div class="poi-price"><span>两位成人合计</span><strong>€32</strong><span>€16 / 人 · 普通个人观光票</span><p>以官方所选票种包含的屋顶、唱诗班等区域为准；不使用团体票价计算。</p></div><div class="reservation-screenshot">
+  <div class="reservation-screenshot-head">
+    <strong>预约截图</strong>
+    <div class="reservation-screenshot-actions">
+      <input type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <button type="button" class="reservation-screenshot-choose" disabled>上传截图</button>
+      <button type="button" class="reservation-screenshot-remove" hidden>删除</button>
+    </div>
+  </div>
+  <button type="button" class="reservation-screenshot-preview" aria-haspopup="dialog" hidden>
+    <img alt="" loading="lazy" decoding="async">
+    <span>查看大图</span>
+  </button>
+  <p class="reservation-screenshot-status" role="status">正在读取预约截图…</p>
+</div><dl><div class="poi-free"><dt>是否有免费时段</dt><dd>官网未公布面向普通游客的固定免费完整观光时段。礼拜和祈祷按宗教时间表安排，参拜请遵从当天指引；不要把参拜通道当作免费屋顶或完整观光票。</dd></div><div><dt>参观重点</dt><dd>哥特式教堂、回廊与白鹅、唱诗班席，以及屋顶城市视野；位于哥特区，步行串联老城很方便。</dd></div><div><dt>注意事项与本次安排</dt><dd>工作日观光 09:30–18:30，17:45 停止入场；周六及周日时间不同。宗教活动和局部维修可能限制区域。穿着得体，入场前核对具体参观范围。</dd></div></dl><div class="poi-links"><a class="poi-book" href="https://tickets.catedralbcn.org/es-ES/1588-web-online" target="_blank" rel="noopener">官方预约 / 购票</a><a class="" href="https://catedralbcn.org/es/visita-turistica/horarios-visita-turistica/" target="_blank" rel="noopener">官网价格与开放信息</a><a class="" href="https://catedralbcn.org/es/culto-y-oracion/misas/" target="_blank" rel="noopener">弥撒时间表</a><a class="" href="https://catedralbcn.org/es/visita-turistica/espacios-visitables/" target="_blank" rel="noopener">可参观区域</a></div></div></article><article class="poi-card" id="poi-seville-alcazar"><figure class="poi-photo"><img src="photo-8.jpg" alt="塞维利亚皇宫外观" loading="lazy"><figcaption><a class="" href="https://commons.wikimedia.org/wiki/File:Sevilla-2-2_%2848040287512%29-edit.jpg" target="_blank" rel="noopener">Ajay Suresh from New York, NY, USA. Edited by MenkinAlRire · CC BY 2.0 · 图片来源及许可</a></figcaption></figure><div class="poi-content"><div class="poi-when">1/20 周三 · 建议上午 · 留 2–3 小时</div><h3>塞维利亚皇宫 <small class="poi-city">塞维利亚</small></h3><p class="poi-en">Real Alcázar de Sevilla</p><div class="poi-price"><span>两位成人合计</span><strong>€31</strong><span>€15.50 / 人 · 普通宫殿与花园票</span><p>网上管理费以结算为准。Cuarto Real Alto 王室上层房间另加 €5.50 / 人，须选对应票种。</p></div><div class="reservation-screenshot">
+  <div class="reservation-screenshot-head">
+    <strong>预约截图</strong>
+    <div class="reservation-screenshot-actions">
+      <input type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <button type="button" class="reservation-screenshot-choose" disabled>上传截图</button>
+      <button type="button" class="reservation-screenshot-remove" hidden>删除</button>
+    </div>
+  </div>
+  <button type="button" class="reservation-screenshot-preview" aria-haspopup="dialog" hidden>
+    <img alt="" loading="lazy" decoding="async">
+    <span>查看大图</span>
+  </button>
+  <p class="reservation-screenshot-status" role="status">正在读取预约截图…</p>
+</div><dl><div class="poi-free"><dt>是否有免费时段</dt><dd>官方设 Lunes Gratuito 周一免费票，仍需提前取得实名票，是否有位及具体时段以日历为准。本次塞维利亚停留 1/19–21，主要游览日是周三，赶不上周一免费。</dd></div><div><dt>参观重点</dt><dd>佩德罗一世宫殿外立面、少女庭院、穆德哈尔装饰与花园。普通票不含 Cuarto Real Alto。</dd></div><div><dt>注意事项与本次安排</dt><dd>必须带与实名票一致的护照。冬季参观时段至 17:00、17:45 开始清场；天气可能导致花园关闭。普通购票不接受改退；按票面时间到狮子门入场。</dd></div></dl><div class="poi-links"><a class="poi-book" href="https://alcazardesevilla.infoticketing.com/es" target="_blank" rel="noopener">官方预约 / 购票</a><a class="" href="https://alcazarsevilla.org/prepara-la-visita/" target="_blank" rel="noopener">官网价格与开放信息</a><a class="" href="https://alcazardesevilla.infoticketing.com/es/entradas/lunes-gratuito-visita-real-alcazar" target="_blank" rel="noopener">周一免费票入口</a></div></div></article><article class="poi-card" id="poi-seville-cathedral"><figure class="poi-photo"><img src="photo-9.jpg" alt="塞维利亚大教堂外观" loading="lazy"><figcaption><a class="" href="https://commons.wikimedia.org/wiki/File:Sevilla_Cathedral_-_Southeast.jpg" target="_blank" rel="noopener">Ingo Mehling · CC BY-SA 4.0 · 图片来源及许可</a></figcaption></figure><div class="poi-content"><div class="poi-when">1/20 周三 · 建议下午 · 留 1.5–2 小时</div><h3>塞维利亚大教堂 <small class="poi-city">塞维利亚</small></h3><p class="poi-en">Catedral de Sevilla & La Giralda</p><div class="poi-price"><span>两位成人合计</span><strong>€26</strong><span>€13 / 人 · 官网在线基础票价</span><p>官网另列网上管理费 €1 / 票，预留两人约 €28；柜台基础票 €14 / 人。导览设备另计。</p></div><div class="reservation-screenshot">
+  <div class="reservation-screenshot-head">
+    <strong>预约截图</strong>
+    <div class="reservation-screenshot-actions">
+      <input type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <button type="button" class="reservation-screenshot-choose" disabled>上传截图</button>
+      <button type="button" class="reservation-screenshot-remove" hidden>删除</button>
+    </div>
+  </div>
+  <button type="button" class="reservation-screenshot-preview" aria-haspopup="dialog" hidden>
+    <img alt="" loading="lazy" decoding="async">
+    <span>查看大图</span>
+  </button>
+  <p class="reservation-screenshot-status" role="status">正在读取预约截图…</p>
+</div><dl><div class="poi-free"><dt>是否有免费时段</dt><dd>目前官网列周日公共免费参观：视礼仪日程，17:00 起在 Puerta del Príncipe 现场领取，限额。本次计划周三参观，不适用。勿照搬旧攻略的周一免费规则。</dd></div><div><dt>参观重点</dt><dd>哥特式大厅、主祭坛、哥伦布墓及吉拉尔达塔；普通票包含 El Salvador 教堂。</dd></div><div><dt>注意事项与本次安排</dt><dd>官网提示参观先从吉拉尔达塔开始，塔楼单独控制人数；网上游客从 Puerta del Lagarto 进入。周一至周六 10:45–18:00，售票至 17:00；当天宗教活动可调整开放。</dd></div></dl><div class="poi-links"><a class="poi-book" href="https://catedraldesevilla.servitickets.es/" target="_blank" rel="noopener">官方预约 / 购票</a><a class="" href="https://www.catedraldesevilla.es/visita-cultural/horarios-y-tarifas/" target="_blank" rel="noopener">官网价格与开放信息</a><a class="" href="https://www.catedraldesevilla.es/como-visitar-la-catedral-de-sevilla-horarios-duracion-accesos-y-recomendaciones/" target="_blank" rel="noopener">官方参观建议</a></div></div></article><article class="poi-card" id="poi-jeronimos"><figure class="poi-photo"><img src="photo-10.jpg" alt="热罗尼莫斯修道院外观" loading="lazy"><figcaption><a class="" href="https://commons.wikimedia.org/wiki/File:1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg" target="_blank" rel="noopener">Holger Uwe Schmitt · CC BY-SA 4.0 · 图片来源及许可</a></figcaption></figure><div class="poi-content"><div class="poi-when">1/22 周五上午 · 下午再去罗卡角 · 留 1.5–2 小时</div><h3>热罗尼莫斯修道院 <small class="poi-city">里斯本</small></h3><p class="poi-en">Mosteiro dos Jerónimos · Lisboa</p><div class="poi-price"><span>两位成人合计</span><strong>€38.22</strong><span>€19.11 / 人 · 官方网上标准票含服务费显示价</span><p>门票面值 €18 / 人，两人 €36；官方在线票页标准上限显示 €19.11。选日选票后的结算金额为准。</p></div><div class="reservation-screenshot">
+  <div class="reservation-screenshot-head">
+    <strong>预约截图</strong>
+    <div class="reservation-screenshot-actions">
+      <input type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <button type="button" class="reservation-screenshot-choose" disabled>上传截图</button>
+      <button type="button" class="reservation-screenshot-remove" hidden>删除</button>
+    </div>
+  </div>
+  <button type="button" class="reservation-screenshot-preview" aria-haspopup="dialog" hidden>
+    <img alt="" loading="lazy" decoding="async">
+    <span>查看大图</span>
+  </button>
+  <p class="reservation-screenshot-status" role="status">正在读取预约截图…</p>
+</div><dl><div class="poi-free"><dt>是否有免费时段</dt><dd>教堂部分可免费进入，收费回廊不包含在教堂免费范围内。Acesso 52 适用于葡萄牙国民及居民，不适用于一般外国游客；儿童等其他免费资格需证明。</dd></div><div><dt>参观重点</dt><dd>曼努埃尔式外立面和双层回廊；教堂与回廊分开管理、分开排队，想看回廊要买 Claustro 票。</dd></div><div><dt>注意事项与本次安排</dt><dd>周一闭馆。回廊周二至周日 09:30–17:30，17:00 最后入场；教堂周二至周六 10:30–17:00。购票后仍需接受安检及容量安排。1/22 上午安排贝伦区，下午前往罗卡角。</dd></div></dl><div class="poi-links"><a class="poi-book" href="https://mmp.bymeoblueticket.pt/pt/event/14759/mosteiro-dos-jeronimos-claustro" target="_blank" rel="noopener">官方预约 / 购票</a><a class="" href="https://mosteirojeronimos.torrebelem.gov.pt/pt/visitar" target="_blank" rel="noopener">官网价格与开放信息</a><a class="" href="https://mosteirojeronimos.torrebelem.gov.pt/regulamento-interno" target="_blank" rel="noopener">免费教堂与入场规则</a></div></div></article><article class="poi-card" id="poi-madrid-palace"><figure class="poi-photo"><img src="photo-11.jpg" alt="马德里王宫外观" loading="lazy"><figcaption><a class="" href="https://commons.wikimedia.org/wiki/File:Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg" target="_blank" rel="noopener">Tim Adams · CC BY-SA 4.0 · 图片来源及许可</a></figcaption></figure><div class="poi-content"><div class="poi-when">1/24 周日 · 建议上午 · 留 1.5–2 小时</div><h3>马德里王宫 <small class="poi-city">马德里</small></h3><p class="poi-en">Palacio Real de Madrid</p><div class="poi-price"><span>两位成人合计</span><strong>€36</strong><span>€18 / 人 · Visita Libre 自助参观</span><p>语音导览、官方讲解、皇家厨房及皇家收藏馆组合票另计。</p></div><div class="reservation-screenshot">
+  <div class="reservation-screenshot-head">
+    <strong>预约截图</strong>
+    <div class="reservation-screenshot-actions">
+      <input type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <button type="button" class="reservation-screenshot-choose" disabled>上传截图</button>
+      <button type="button" class="reservation-screenshot-remove" hidden>删除</button>
+    </div>
+  </div>
+  <button type="button" class="reservation-screenshot-preview" aria-haspopup="dialog" hidden>
+    <img alt="" loading="lazy" decoding="async">
+    <span>查看大图</span>
+  </button>
+  <p class="reservation-screenshot-status" role="status">正在读取预约截图…</p>
+</div><dl><div class="poi-free"><dt>是否有免费时段</dt><dd>冬季周一至周四 16:00–18:00（最后入场 17:00）有资格限定免费时段：欧盟相关国籍／居留／工作许可或伊比利亚美洲国籍等。仅持中国护照的普通游客不能据此免费；本次周日也不适用。</dd></div><div><dt>参观重点</dt><dd>宫殿主楼、礼仪厅室与建筑装饰；具体开放路线随王室活动和维修调整。</dd></div><div><dt>注意事项与本次安排</dt><dd>周日 10:00–16:00、15:00 最后入场，比平日更早关门。可能因官方活动临时关闭；避免携带大包和行李。1/25 是长途驾车回巴塞罗那机场日，王宫建议放在 1/24。</dd></div></dl><div class="poi-links"><a class="poi-book" href="https://tickets.patrimonionacional.es/es/tickets/palacio-real-de-madrid" target="_blank" rel="noopener">官方预约 / 购票</a><a class="" href="https://www.patrimonionacional.es/visita/palacio-real-de-madrid" target="_blank" rel="noopener">官网价格与开放信息</a><a class="" href="https://www.patrimonionacional.es/tarifa-gratuita-0" target="_blank" rel="noopener">免费资格详细说明</a></div></div></article></div><article class="restaurant-pending"><h3>餐厅预约 · 待补充店名</h3><p>你目前列出的 7 处均为景点。餐厅位置已保留，后续补充店名后加入官方订位入口、地址、营业日、人均价格、订金及取消要求。</p></article></section><section id="safety">
   <div class="section-title">
     <div><h2>安全</h2><p>西班牙、葡萄牙、安道尔自驾。先保护人身安全，再处理财物、车辆和保险。</p></div>
   </div>
@@ -757,6 +878,138 @@ body:has(.itinerary-gallery[open]){overflow:hidden}
 })();
 </script>
 
+<dialog class="reservation-screenshot-dialog" aria-labelledby="reservation-screenshot-title">
+  <header>
+    <h2 id="reservation-screenshot-title">预约截图</h2>
+    <button type="button" aria-label="关闭大图" autofocus>×</button>
+  </header>
+  <img alt="">
+</dialog>
+<script>
+(() => {
+  const api = 'https://iberia-budget-notmusk1of1-2027.netlify.app/.netlify/functions/reservation-screenshots';
+  const dialog = document.querySelector('.reservation-screenshot-dialog');
+  const dialogTitle = dialog.querySelector('h2');
+  const dialogPhoto = dialog.querySelector('img');
+  const slots = new Map();
+  const shareNote = '图片对访客公开。支持 PNG、JPG、WebP，最大 3 MB。';
+  const maxBytes = 3 * 1024 * 1024;
+  const types = new Set(['image/png', 'image/jpeg', 'image/webp']);
+
+  function imageUrl(id, version) {
+    return api + '?' + new URLSearchParams({id, v: version || Date.now()});
+  }
+
+  async function request(url, options = {}) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 18000);
+    let data, response;
+    try {
+      response = await fetch(url, {cache: 'no-store', signal: controller.signal, ...options});
+      data = await response.json();
+    } catch {
+      throw Error('截图服务暂时无法连接，请稍后重试。');
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (!response.ok) throw Error(data.error || '截图操作未完成。');
+    return data;
+  }
+
+  function verify(file) {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    return new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(Error('无法打开这张图片，请换一张截图。'));
+      image.src = url;
+    }).finally(() => URL.revokeObjectURL(url));
+  }
+
+  async function update(slot, pendingText, run) {
+    slot.choose.disabled = slot.remove.disabled = true;
+    slot.status.textContent = pendingText;
+    try {
+      await run();
+    } catch (error) {
+      slot.status.textContent = error.message;
+    } finally {
+      slot.choose.disabled = slot.remove.disabled = false;
+    }
+  }
+
+  function render(slot, version) {
+    const hasPhoto = version !== null;
+    slot.preview.hidden = slot.remove.hidden = !hasPhoto;
+    slot.choose.textContent = hasPhoto ? '更换截图' : '上传截图';
+    if (hasPhoto) slot.image.src = imageUrl(slot.id, version);
+    else slot.image.removeAttribute('src');
+  }
+
+  for (const field of document.querySelectorAll('#reservations .reservation-screenshot')) {
+    const card = field.closest('.poi-card');
+    const title = card.querySelector('h3').firstChild.textContent.trim();
+    const input = field.querySelector('input');
+    const choose = field.querySelector('.reservation-screenshot-choose');
+    const remove = field.querySelector('.reservation-screenshot-remove');
+    const preview = field.querySelector('.reservation-screenshot-preview');
+    const image = preview.querySelector('img');
+    const status = field.querySelector('.reservation-screenshot-status');
+    const id = card.id;
+    const slot = {id, choose, remove, preview, image, status};
+    slots.set(id, slot);
+    preview.setAttribute('aria-label', '查看' + title + '预约截图');
+    choose.addEventListener('click', () => input.click());
+    input.addEventListener('change', () => {
+      const file = input.files?.[0];
+      input.value = '';
+      if (!file) return;
+      if (file.size > maxBytes || !types.has(file.type)) {
+        status.textContent = '请选择不超过 3 MB 的 PNG、JPG 或 WebP 图片。';
+        return;
+      }
+      update(slot, '正在上传并保存…', async () => {
+        await verify(file);
+        const result = await request(imageUrl(id), {
+          method: 'PUT', headers: {'Content-Type': file.type}, body: file
+        });
+        render(slot, result.version);
+        status.textContent = '截图已保存，其他设备也能查看。';
+      });
+    });
+    remove.addEventListener('click', () => {
+      if (!window.confirm('删除这处景点的共享预约截图？')) return;
+      update(slot, '正在删除…', async () => {
+        await request(imageUrl(id), {method: 'DELETE'});
+        render(slot, null);
+        slot.status.textContent = shareNote;
+      });
+    });
+    preview.addEventListener('click', () => {
+      dialogTitle.textContent = title + ' · 预约截图';
+      dialogPhoto.alt = dialogTitle.textContent;
+      dialogPhoto.src = image.src;
+      dialog.showModal();
+    });
+    image.addEventListener('error', () => {status.textContent = '图片暂未加载，请刷新页面重试。';});
+  }
+
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {if (event.target === dialog) dialog.close();});
+  dialog.addEventListener('close', () => dialogPhoto.removeAttribute('src'));
+
+  request(api).then(data => {
+    const versions = new Map(data.screenshots.map(({id, version}) => [id, version]));
+    for (const slot of slots.values()) {
+      render(slot, versions.has(slot.id) ? versions.get(slot.id) : null);
+      slot.status.textContent = shareNote;
+      slot.choose.disabled = false;
+    }
+  }).catch(error => {
+    for (const slot of slots.values()) slot.status.textContent = error.message + ' 可以刷新页面重试。';
+  });
+})();
+</script>
 <script>
 (() => {
   function departureState(now) {
