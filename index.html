@@ -584,6 +584,44 @@ drawMap();
   let lastJump;
   let returning;
   let skipHash;
+  let scrollFrame;
+
+  function cancelScroll() {
+    cancelAnimationFrame(scrollFrame);
+  }
+
+  function scrollToPosition(top, left = window.scrollX) {
+    cancelScroll();
+    const startTop = window.scrollY;
+    const startLeft = window.scrollX;
+    const root = document.scrollingElement;
+    const endTop = Math.max(0, Math.min(top, root.scrollHeight - root.clientHeight));
+    const distance = endTop - startTop;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(distance) <= 2) {
+      window.scrollTo({top: endTop, left, behavior: 'instant'});
+      return;
+    }
+    const duration = Math.min(350, 180 + Math.abs(distance) * 0.045);
+    const startTime = performance.now();
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = progress * progress * (3 - 2 * progress);
+      window.scrollTo({top: startTop + distance * eased, left: startLeft + (left - startLeft) * eased, behavior: 'instant'});
+      if (progress < 1) scrollFrame = requestAnimationFrame(step);
+    }
+    scrollFrame = requestAnimationFrame(step);
+  }
+
+  function targetPosition(target) {
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    const root = document.scrollingElement;
+    const top = window.scrollY + target.getBoundingClientRect().top - padding - margin;
+    return Math.max(0, Math.min(top, root.scrollHeight - root.clientHeight));
+  }
+
+  window.addEventListener('wheel', cancelScroll, {passive: true});
+  window.addEventListener('touchstart', cancelScroll, {passive: true});
 
   function clearJump() {
     lastJump = null;
@@ -595,7 +633,7 @@ drawMap();
       ? window.scrollY + origin.reference.getBoundingClientRect().top - origin.offset
       : origin.top;
     origin.focus?.focus({preventScroll: true});
-    window.scrollTo({top, left: origin.left, behavior:'instant'});
+    scrollToPosition(top, origin.left);
   }
   function setExpanded(section, expanded) {
     const state = sections.get(section.id);
@@ -654,7 +692,7 @@ drawMap();
     const target = hashTarget(hash);
     if (!target) return;
     expandTarget(target);
-    requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+    requestAnimationFrame(() => scrollToPosition(targetPosition(target)));
   }
 
   document.addEventListener('click', event => {
@@ -684,8 +722,9 @@ drawMap();
     event.preventDefault();
     if (origin.pushed) history.pushState(null, '', url.hash);
     expandTarget(target);
-    target.scrollIntoView({block:'start', behavior:'instant'});
-    if (Math.abs(window.scrollY - origin.top) > 2) {
+    const destination = targetPosition(target);
+    scrollToPosition(destination);
+    if (Math.abs(destination - origin.top) > 2) {
       lastJump = origin;
       returnButton.hidden = false;
     } else if (origin.pushed) {
@@ -711,8 +750,11 @@ drawMap();
     const origin = returning;
     returning = null;
     skipHash = location.hash;
+    const scrollRestoration = history.scrollRestoration;
+    history.scrollRestoration = 'manual';
     requestAnimationFrame(() => {
       skipHash = undefined;
+      history.scrollRestoration = scrollRestoration;
       restorePosition(origin);
     });
   });
