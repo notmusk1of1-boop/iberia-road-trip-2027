@@ -41,7 +41,24 @@ section{margin-bottom:63px}.section-title{display:flex;align-items:end;justify-c
 @media(max-width:680px){.city-stay-heading{padding:19px 18px}.city-stay-heading h3{font-size:24px}.city-days{padding:0 18px}.day-entry{grid-template-columns:58px minmax(0,1fr);gap:14px;padding:20px 0}.entry-date strong{font-size:21px}.entry-content h3{font-size:18px}.entry-content p{font-size:15px}.night-count{font-size:15px}.city-range{font-size:14px}}
 @media print{.city-stay{break-inside:auto}.day-entry{break-inside:avoid}}
 </style>
+
 <style>
+.nav .wrap>nav{margin-inline:auto;justify-content:center}
+.overview-stories{border-top:1px solid var(--line)}
+.overview-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,5vw,62px);align-items:center;padding:clamp(18px,3vw,34px) 0;border-bottom:1px solid var(--line)}
+.overview-story:nth-child(even){grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.overview-story:nth-child(even) .overview-photo{grid-column:1;grid-row:1}
+.overview-copy h3{font-size:clamp(22px,3vw,32px);line-height:1.24;margin:5px 0 14px;letter-spacing:-.025em}
+.overview-copy p{margin:0 0 9px;color:var(--muted)}
+.overview-copy .overview-dates{color:var(--green);font-size:13px;font-weight:700;margin-bottom:0}
+.overview-link{display:inline-block;margin-top:4px;color:var(--green);font-weight:650;font-size:14px;text-underline-offset:.22em}
+.overview-photo{margin:0;background:var(--white);border-radius:13px;border:1px solid var(--line);overflow:hidden}
+.overview-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.overview-photo figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;padding:8px 12px;font-size:12px;color:var(--muted)}
+.overview-photo a{text-underline-offset:.2em}
+@media(max-width:680px){.overview-story,.overview-story:nth-child(even){grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 0 22px}.overview-story:nth-child(even) .overview-photo{grid-column:auto;grid-row:auto}.overview-copy h3{margin-bottom:8px}.overview-photo img{aspect-ratio:16/9}}
+@media print{.overview-story{break-inside:avoid}}
+</style><style>
 .itinerary-term{display:inline;max-width:100%;border:0;border-radius:3px;padding:0 .13em;background:#f4e6bb;color:#234238;font:inherit;text-align:inherit;text-decoration:underline dotted;text-underline-offset:.2em;cursor:pointer}
 .itinerary-term:hover,.itinerary-term[aria-expanded=true]{background:#edd293}
 .itinerary-term:focus-visible,.itinerary-note :focus-visible{outline:2px solid var(--green);outline-offset:3px}
@@ -110,12 +127,85 @@ section{margin-bottom:63px}.section-title{display:flex;align-items:end;justify-c
 @media print{.fuel-controls,.fuel-refresh{display:none}.fuel-board{grid-template-columns:1fr}.fuel-result{color:var(--ink);background:#e9eee4}.fuel-euro,.fuel-kicker,.fuel-result .fuel-result-note,.fuel-range{color:var(--ink)}}
 </style></head>
 <body>
-<header class="nav"><div class="wrap"><strong>伊比利亚自驾</strong><nav aria-label="页内导航"><a href="#route">路线</a><a href="#days">日程</a><a href="#stays">住宿</a><a href="#reservations">预约</a><a href="#safety">安全</a><a href="#flight">航班</a><a href="#budget">预算</a><a href="#fuel">油钱</a></nav></div></header>
+<header class="nav"><div class="wrap"><nav aria-label="页内导航"><a href="#overview">总览</a><a href="#route">路线</a><a href="#days">日程</a><a href="#stays">住宿</a><a href="#reservations">预约</a><a href="#safety">安全</a><a href="#flight">航班</a><a href="#budget">预算</a><a href="#fuel">油钱</a></nav></div></header>
 <main class="wrap">
 <header class="hero">
-  <div class="hero-content"><div class="eyebrow">2027.01.14 — 01.25</div><div class="hero-heading-row"><h1 aria-label="西-葡-安12天自驾"><span>西-葡-安</span><span>12天自驾</span></h1><div class="departure-countdown" aria-label="出发倒计时"><span id="departure-label">距离出发</span><div><strong id="departure-days">—</strong><span class="departure-unit">天</span></div><small>1/13 19:45 · 香港出发</small></div></div><p>巴塞罗那连住三晚，Tossa 与安道尔当天往返，再去格拉纳达、塞维利亚、里斯本和罗卡角。</p><div class="hero-cta"><span class="pill">2 位成人</span><span class="pill">11 晚住宿</span><span class="pill">约 3,800 公里</span></div></div>
+  <div class="hero-content"><div class="eyebrow">2027.01.14 — 01.25</div><div class="hero-heading-row"><h1 aria-label="西-葡-安12天自驾"><span>西-葡-安</span><span>12天自驾</span></h1><div class="departure-countdown" aria-label="出发倒计时"><span id="departure-label">距离出发</span><div><strong id="departure-days">—</strong><span class="departure-unit">天</span></div><small>1/13 19:45 · 香港出发</small></div></div><div class="hero-cta"><span class="pill">11 晚住宿</span><span class="pill">约 3,800 公里</span></div></div>
   <figure class="hero-photo"><img src="photo-0.jpg" alt="巴塞罗那城市天际线与圣家堂" width="700" height="430"><figcaption><a href="https://www.premierinmobiliaria.es/" target="_blank" rel="noopener">巴塞罗那 · 图片来源</a></figcaption></figure>
 </header>
+
+<section id="overview">
+  <div class="section-title">
+    <div><h2>总览</h2><p>从地中海沿岸进比利牛斯山，经安达卢西亚到大西洋，再穿过西班牙内陆回到巴塞罗那。</p></div>
+  </div>
+  <div class="overview-stories">
+    <article class="overview-story">
+      <div class="overview-copy">
+        <p class="overview-dates">1/14–1/15 · 巴塞罗那与托萨</p>
+        <h3>哥特区的石巷，托萨的海湾</h3>
+        <p>巴塞罗那的哥特区适合从大教堂走进小巷，留意拱桥、石墙和藏在路口的小广场。第二天沿地中海岸去托萨，从海滩抬头就能看见 Vila Vella 的老城墙。</p>
+        <p>在巴塞罗那可以点一份加泰罗尼亚番茄面包 pa amb tomàquet，面包擦上番茄，再淋橄榄油。</p>
+        <a class="overview-link" href="#day-2">看托萨当天怎么走 <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="overview-photo">
+        <img src="itinerary-photos/tossa-1.webp" alt="从托萨海滩看老城城墙" loading="lazy" decoding="async">
+        <figcaption><span>从托萨海滩看老城城墙</span><a href="https://commons.wikimedia.org/wiki/File:Muralla_des_de_la_platja_de_Tossa.JPG" target="_blank" rel="noopener">-- Joan301009 · Parlem-ne! ;)/Let&#x27;s talk! ;) · CC BY-SA 3.0</a></figcaption>
+      </figure>
+    </article>
+    <article class="overview-story">
+      <div class="overview-copy">
+        <p class="overview-dates">1/16 · 安道尔</p>
+        <h3>比利牛斯山里的小首都</h3>
+        <p>从巴塞罗那往内陆开，沿海城市逐渐换成山谷。安道尔城老街保留着石造房屋和圣埃斯特韦教堂，街巷里的山谷之家曾是当地议会的所在地。</p>
+        <p>这天的亮点是山景和老街。午餐留在城里慢慢吃，冬季返程前给山路留足白天时间。</p>
+        <a class="overview-link" href="#day-3">看安道尔当天安排 <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="overview-photo">
+        <img src="itinerary-photos/andorra-1.webp" alt="安道尔城圣埃斯特韦教堂外观" loading="lazy" decoding="async">
+        <figcaption><span>安道尔城圣埃斯特韦教堂外观</span><a href="https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_Sant_Esteve_%28Andorra_la_Vella%29_-_2.jpg" target="_blank" rel="noopener">MARIA ROSA FERRE ✿ · CC BY-SA 2.0</a></figcaption>
+      </figure>
+    </article>
+    <article class="overview-story">
+      <div class="overview-copy">
+        <p class="overview-dates">1/17–1/20 · 格拉纳达与塞维利亚</p>
+        <h3>安达卢西亚的庭院、瓷砖和歌声</h3>
+        <p>在格拉纳达，上午进阿尔罕布拉宫看纳斯瑞德宫的雕花和水院，下午从阿尔拜辛山坡回望整座宫城。到了塞维利亚，可以对照王宫的庭院、大教堂的钟楼和西班牙广场的彩色瓷砖。</p>
+        <p>晚餐可以点几份小吃分着吃，试试塞维利亚的菠菜炖鹰嘴豆。晚上如果还有体力，可以听一场弗拉门戈。</p>
+        <a class="overview-link" href="#day-5">看格拉纳达当天安排 <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="overview-photo">
+        <img src="itinerary-photos/alhambra-1.webp" alt="从圣尼古拉斯观景台看阿尔罕布拉宫" loading="lazy" decoding="async">
+        <figcaption><span>从圣尼古拉斯观景台看阿尔罕布拉宫</span><a href="https://commons.wikimedia.org/wiki/File:Alhambra_evening_panorama_Mirador_San_Nicolas_sRGB-1.jpg" target="_blank" rel="noopener">Slaunger · CC BY-SA 3.0</a></figcaption>
+      </figure>
+    </article>
+    <article class="overview-story">
+      <div class="overview-copy">
+        <p class="overview-dates">1/21–1/22 · 里斯本与罗卡角</p>
+        <h3>从特茹河走到大西洋</h3>
+        <p>在里斯本，商业广场面向特茹河，阿尔法玛的老巷沿山坡往上走，也是听法多的地方。到贝伦区看修道院后再往西开，罗卡角的灯塔、海崖和大西洋是这段路最开阔的一幕。</p>
+        <p>贝伦区可以吃一枚热葡挞配浓缩咖啡。正餐若想试当地口味，菜单上找 bacalhau，也就是盐渍鳕鱼。</p>
+        <a class="overview-link" href="#day-9">看罗卡角当天安排 <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="overview-photo">
+        <img src="itinerary-photos/roca-1.webp" alt="罗卡角灯塔" loading="lazy" decoding="async">
+        <figcaption><span>罗卡角灯塔</span><a href="https://commons.wikimedia.org/wiki/File:Coasts_of_Cabo_da_Roca_13.jpg" target="_blank" rel="noopener">Kent Wang · CC BY 4.0</a></figcaption>
+      </figure>
+    </article>
+    <article class="overview-story">
+      <div class="overview-copy">
+        <p class="overview-dates">1/23–1/24 · 马德里</p>
+        <h3>回到内陆，在老城和公园慢下来</h3>
+        <p>从里斯本回西班牙内陆后，在马德里把车留在酒店。上午可以从太阳门广场步行经主广场到王宫，下午转去丽池公园，看大湖和湖边的柱廊。</p>
+        <p>经过主广场时，可以找一份 bocadillo de calamares，也就是马德里常见的炸鱿鱼圈三明治。</p>
+        <a class="overview-link" href="#day-11">看马德里当天安排 <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="overview-photo">
+        <img src="itinerary-photos/retiro-0.webp" alt="丽池公园的大湖和阿方索十二世纪念碑" loading="lazy" decoding="async">
+        <figcaption><span>丽池公园的大湖和阿方索十二世纪念碑</span><a href="https://commons.wikimedia.org/wiki/File:Parque_del_Retiro_en_Madrid%2C_monumento_a_Alfonso_XIII_-_panoramio.jpg" target="_blank" rel="noopener">cesar.ruiz · CC BY-SA 3.0</a></figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
 <section id="route">
   <div class="section-title"><div><h2>自驾路线</h2><p>点地图停靠点查看当天行程，点右侧路段高亮对应线路。巴塞罗那 3 晚、格拉纳达 2 晚、塞维利亚 2 晚、里斯本 2 晚、马德里 2 晚，退房后直接前往巴塞罗那机场。</p></div><a class="action" href="https://www.google.com/maps/dir/Barcelona+Airport/Tossa+de+Mar/Barcelona/Andorra+la+Vella/Barcelona/Madrid/Granada/Seville/Lisbon/Cabo+da+Roca/Lisbon/Madrid/Barcelona+Airport/" target="_blank" rel="noopener">在 Google 地图打开 ↗</a></div>
   <div class="route-board">
@@ -753,7 +843,7 @@ body:has(.itinerary-gallery[open]){overflow:hidden}
 <button class="jump-return" type="button" hidden><span aria-hidden="true">↶</span> 返回刚才位置</button>
 <script>
 (() => {
-  const ids = ['route', 'days', 'stays', 'reservations', 'safety', 'flight', 'budget', 'fuel'];
+  const ids = ['overview', 'route', 'days', 'stays', 'reservations', 'safety', 'flight', 'budget', 'fuel'];
   const sections = new Map();
   const returnButton = document.querySelector('.jump-return');
   const header = document.querySelector('.nav');
