@@ -46,6 +46,7 @@ section{margin-bottom:63px}.section-title{display:flex;align-items:end;justify-c
 .nav .wrap>nav{margin-inline:auto;justify-content:center}
 .overview-stories{border-top:1px solid var(--line)}
 .overview-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,5vw,62px);align-items:center;padding:clamp(18px,3vw,34px) 0;border-bottom:1px solid var(--line)}
+.overview-story:last-child{border-bottom:0;padding-bottom:0}
 .overview-story:nth-child(even){grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
 .overview-story:nth-child(even) .overview-photo{grid-column:1;grid-row:1}
 .overview-copy h3{font-size:clamp(22px,3vw,32px);line-height:1.24;margin:5px 0 14px;letter-spacing:-.025em}
@@ -832,12 +833,13 @@ body:has(.itinerary-gallery[open]){overflow:hidden}
 .section-toggle[aria-expanded=false] .section-toggle-icon svg{transform:rotate(-90deg)}
 .section-body[hidden]{display:none!important}
 .section-collapsed>.section-title>.action,.section-collapsed>.section-title>.fuel-refresh{display:none}
-.section-collapsed{padding-bottom:18px;border-bottom:1px solid var(--line)}
+main.wrap>section:not(:last-child){margin-bottom:clamp(22px,3vw,34px)}
+main.wrap>section+section{border-top:4px solid #5b7869;padding-top:clamp(22px,3vw,34px)}
 .jump-return{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:99;min-height:44px;padding:8px 16px;border:1px solid #a2b6a7;border-radius:24px;background:#173d33;color:#faf8f0;font:inherit;font-weight:650;box-shadow:0 4px 18px #17332c35;cursor:pointer}
 .jump-return[hidden]{display:none}
 .jump-return:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 @media(max-width:680px){.section-toggle{gap:9px}.section-toggle-icon{width:22px;height:22px}}
-@media print{.section-body[hidden]{display:block!important}.section-toggle-icon{display:none}.section-collapsed>.section-title>.action{display:inline-flex}.section-collapsed{padding-bottom:0;border-bottom:0}}
+@media print{.section-body[hidden]{display:block!important}.section-toggle-icon{display:none}.section-collapsed>.section-title>.action{display:inline-flex}main.wrap>section+section{border-top-width:2px;padding-top:14px}}
 @media print{.jump-return{display:none}}
 </style>
 <button class="jump-return" type="button" hidden><span aria-hidden="true">↶</span> 返回刚才位置</button>
