@@ -55,10 +55,18 @@ section{margin-bottom:63px}.section-title{display:flex;align-items:end;justify-c
 .overview-link{display:inline-block;margin-top:4px;color:var(--green);font-weight:650;font-size:14px;text-underline-offset:.22em}
 .overview-photo{margin:0;background:var(--white);border-radius:13px;border:1px solid var(--line);overflow:hidden}
 .overview-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.overview-photo-stage{position:relative}
+.overview-photo-stage button,.overview-photo-count{position:absolute;background:#17332ceb;color:#fffdf8}
+.overview-photo-stage button{top:50%;transform:translateY(-50%);border:1px solid #ffffff88;border-radius:50%;width:44px;height:44px;padding:0;font:28px/1 system-ui;cursor:pointer}
+.overview-photo-stage button:hover{background:#196957}
+.overview-photo-stage button:focus-visible{outline:2px solid #eac07c;outline-offset:2px}
+.overview-photo-prev{left:9px}
+.overview-photo-next{right:9px}
+.overview-photo-count{bottom:8px;right:9px;border-radius:12px;padding:2px 8px;font-size:12px}
 .overview-photo figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;padding:8px 12px;font-size:12px;color:var(--muted)}
 .overview-photo a{text-underline-offset:.2em}
 @media(max-width:680px){.overview-story,.overview-story:nth-child(even){grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 0 22px}.overview-story:nth-child(even) .overview-photo{grid-column:auto;grid-row:auto}.overview-copy h3{margin-bottom:8px}.overview-photo img{aspect-ratio:16/9}}
-@media print{.overview-story{break-inside:avoid}}
+@media print{.overview-story{break-inside:avoid}.overview-photo-stage button,.overview-photo-count{display:none}}
 </style><style>
 .itinerary-term{display:inline;max-width:100%;border:0;border-radius:3px;padding:0 .13em;background:#f4e6bb;color:#234238;font:inherit;text-align:inherit;text-decoration:underline dotted;text-underline-offset:.2em;cursor:pointer}
 .itinerary-term:hover,.itinerary-term[aria-expanded=true]{background:#edd293}
@@ -69,7 +77,10 @@ section{margin-bottom:63px}.section-title{display:flex;align-items:end;justify-c
 .itinerary-note-head h3{font-size:17px;line-height:1.45;margin:3px 0 0}
 .itinerary-note-head button{flex:none;min-width:36px;min-height:36px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--green);font-size:21px;cursor:pointer}
 .itinerary-note p{font-size:15px;line-height:1.65;margin:6px 0 0}
+.itinerary-note figure{margin:9px 0 0}
+.itinerary-note figure img{display:block;width:100%;height:clamp(100px,23vh,180px);object-fit:contain;border-radius:7px;background:#eeeae0}
 .itinerary-note a{display:inline-block;margin-top:10px;color:var(--green);font-size:14px;font-weight:650}
+.itinerary-note figcaption a{margin-top:4px;font-size:11px;font-weight:500}
 .itinerary-note a[hidden]{display:none}
 @media print{.itinerary-note{display:none!important}.itinerary-term{background:none;padding:0;text-decoration:none}}
 </style>
@@ -143,26 +154,36 @@ section{margin-bottom:63px}.section-title{display:flex;align-items:end;justify-c
     <article class="overview-story">
       <div class="overview-copy">
         <p class="overview-dates">1/14–1/15 · 巴塞罗那与托萨</p>
-        <h3>哥特区的石巷，托萨的海湾</h3>
-        <p>巴塞罗那的哥特区适合从大教堂走进小巷，留意拱桥、石墙和藏在路口的小广场。第二天沿地中海岸去托萨，从海滩抬头就能看见 Vila Vella 的老城墙。</p>
-        <p>在巴塞罗那可以点一份加泰罗尼亚番茄面包 pa amb tomàquet，面包擦上番茄，再淋橄榄油。</p>
+        <h3><button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="巴塞罗那老城的历史街区，从大教堂出发，沿石巷可以走到主教桥和国王广场。" data-url="#day-1" data-label="查看巴塞罗那行程">哥特区</button>的石巷，托萨的海湾</h3>
+        <p>巴塞罗那的<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="巴塞罗那老城的历史街区，从大教堂出发，沿石巷可以走到主教桥和国王广场。" data-url="#day-1" data-label="查看巴塞罗那行程">哥特区</button>适合从<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="这里指哥特区的巴塞罗那大教堂，正门前的广场适合作为逛老城的起点。" data-url="#poi-barcelona-cathedral" data-label="查看大教堂预约">大教堂</button>走进小巷，留意拱桥、石墙和藏在路口的小广场。第二天沿<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="这段是加泰罗尼亚的布拉瓦海岸，托萨一带有岩石海湾和环海岸的步道。">地中海岸</button>去托萨，从海滩抬头就能看见 <button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="托萨海湾旁的城墙老城，沿着城门和石巷往上走，可以从高处回看海滩。" data-url="#day-2" data-label="查看托萨行程">Vila Vella</button> 的老城墙。</p>
+        <p>在巴塞罗那可以点一份<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="用番茄擦过的面包淋上橄榄油、撒少许盐，常搭火腿或奶酪。" data-note-photo="{&quot;caption&quot;: &quot;加泰罗尼亚番茄面包&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Pa_amb_tom%C3%A0quet_-_001.jpg&quot;, &quot;author&quot;: &quot;Mutari&quot;, &quot;license&quot;: &quot;Public domain&quot;, &quot;src&quot;: &quot;itinerary-photos/food-tomato.webp&quot;}">加泰罗尼亚番茄面包 pa amb tomàquet</button>，面包擦上番茄，再淋橄榄油。</p>
         <a class="overview-link" href="#day-2">看托萨当天怎么走 <span aria-hidden="true">→</span></a>
       </div>
-      <figure class="overview-photo">
-        <img src="itinerary-photos/tossa-1.webp" alt="从托萨海滩看老城城墙" loading="lazy" decoding="async">
+      <figure class="overview-photo" data-overview-photos="[{&quot;caption&quot;: &quot;从托萨海滩看老城城墙&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Muralla_des_de_la_platja_de_Tossa.JPG&quot;, &quot;author&quot;: &quot;-- Joan301009 · Parlem-ne! ;)/Let&#x27;s talk! ;)&quot;, &quot;license&quot;: &quot;CC BY-SA 3.0&quot;, &quot;src&quot;: &quot;itinerary-photos/tossa-1.webp&quot;}, {&quot;caption&quot;: &quot;哥特区的主教桥&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Pont_del_Bisbe.jpg&quot;, &quot;author&quot;: &quot;Daniel Kraft&quot;, &quot;license&quot;: &quot;CC BY-SA 3.0&quot;, &quot;src&quot;: &quot;itinerary-photos/gothic-1.webp&quot;}, {&quot;caption&quot;: &quot;托萨海岸步道沿途景色&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Paisatge_vist_des_del_Cam%C3%AD_de_ronda%2C_Tram%2C_Es_Colador_a_Es_Cards_%28Tossa_de_Mar%29_Costa_Brava_-_panoramio.jpg&quot;, &quot;author&quot;: &quot;klimmanet&quot;, &quot;license&quot;: &quot;CC BY 3.0&quot;, &quot;src&quot;: &quot;itinerary-photos/coast-1.webp&quot;}]" aria-label="1/14–1/15 · 巴塞罗那与托萨照片">
+        <div class="overview-photo-stage">
+          <img src="itinerary-photos/tossa-1.webp" alt="从托萨海滩看老城城墙" loading="lazy" decoding="async">
+          <button class="overview-photo-prev" type="button" aria-label="上一张照片" data-slide="-1">‹</button>
+          <button class="overview-photo-next" type="button" aria-label="下一张照片" data-slide="1">›</button>
+          <span class="overview-photo-count" aria-live="polite">1 / 3</span>
+        </div>
         <figcaption><span>从托萨海滩看老城城墙</span><a href="https://commons.wikimedia.org/wiki/File:Muralla_des_de_la_platja_de_Tossa.JPG" target="_blank" rel="noopener">-- Joan301009 · Parlem-ne! ;)/Let&#x27;s talk! ;) · CC BY-SA 3.0</a></figcaption>
       </figure>
     </article>
     <article class="overview-story">
       <div class="overview-copy">
         <p class="overview-dates">1/16 · 安道尔</p>
-        <h3>比利牛斯山里的小首都</h3>
-        <p>从巴塞罗那往内陆开，沿海城市逐渐换成山谷。安道尔城老街保留着石造房屋和圣埃斯特韦教堂，街巷里的山谷之家曾是当地议会的所在地。</p>
+        <h3><button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="横在西班牙和法国之间的山脉，安道尔位于其中，进城前会沿山谷和山坡行驶。">比利牛斯山</button>里的小首都</h3>
+        <p>从巴塞罗那往内陆开，沿海城市逐渐换成山谷。<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="首都的历史街区，适合步行串起山谷之家和圣埃斯特韦教堂。" data-url="#day-3" data-label="查看安道尔行程">安道尔城老街</button>保留着石造房屋和<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="老城区的石造教堂，可以在外面看钟楼和保留下来的罗曼式半圆后殿。">圣埃斯特韦教堂</button>，街巷里的<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="安道尔旧议会所在地，石墙和塔楼还保留着山地住宅的样貌。">山谷之家</button>曾是当地议会的所在地。</p>
         <p>这天的亮点是山景和老街。午餐留在城里慢慢吃，冬季返程前给山路留足白天时间。</p>
         <a class="overview-link" href="#day-3">看安道尔当天安排 <span aria-hidden="true">→</span></a>
       </div>
-      <figure class="overview-photo">
-        <img src="itinerary-photos/andorra-1.webp" alt="安道尔城圣埃斯特韦教堂外观" loading="lazy" decoding="async">
+      <figure class="overview-photo" data-overview-photos="[{&quot;caption&quot;: &quot;安道尔城圣埃斯特韦教堂外观&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_Sant_Esteve_%28Andorra_la_Vella%29_-_2.jpg&quot;, &quot;author&quot;: &quot;MARIA ROSA FERRE ✿&quot;, &quot;license&quot;: &quot;CC BY-SA 2.0&quot;, &quot;src&quot;: &quot;itinerary-photos/andorra-1.webp&quot;}, {&quot;caption&quot;: &quot;安道尔城老街的山谷之家&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:057_Casa_de_la_Vall_%28Andorra_la_Vella%29%2C_portal_exterior_est.JPG&quot;, &quot;author&quot;: &quot;Enfo&quot;, &quot;license&quot;: &quot;CC BY-SA 3.0&quot;, &quot;src&quot;: &quot;itinerary-photos/andorra-0.webp&quot;}, {&quot;caption&quot;: &quot;安道尔城与比利牛斯山谷&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Andorra_la_Vella_-_view2.jpg&quot;, &quot;author&quot;: &quot;Tiia Monto&quot;, &quot;license&quot;: &quot;CC BY-SA 3.0&quot;, &quot;src&quot;: &quot;itinerary-photos/andorra-2.webp&quot;}]" aria-label="1/16 · 安道尔照片">
+        <div class="overview-photo-stage">
+          <img src="itinerary-photos/andorra-1.webp" alt="安道尔城圣埃斯特韦教堂外观" loading="lazy" decoding="async">
+          <button class="overview-photo-prev" type="button" aria-label="上一张照片" data-slide="-1">‹</button>
+          <button class="overview-photo-next" type="button" aria-label="下一张照片" data-slide="1">›</button>
+          <span class="overview-photo-count" aria-live="polite">1 / 3</span>
+        </div>
         <figcaption><span>安道尔城圣埃斯特韦教堂外观</span><a href="https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_Sant_Esteve_%28Andorra_la_Vella%29_-_2.jpg" target="_blank" rel="noopener">MARIA ROSA FERRE ✿ · CC BY-SA 2.0</a></figcaption>
       </figure>
     </article>
@@ -170,25 +191,35 @@ section{margin-bottom:63px}.section-title{display:flex;align-items:end;justify-c
       <div class="overview-copy">
         <p class="overview-dates">1/17–1/20 · 格拉纳达与塞维利亚</p>
         <h3>安达卢西亚的庭院、瓷砖和歌声</h3>
-        <p>在格拉纳达，上午进阿尔罕布拉宫看纳斯瑞德宫的雕花和水院，下午从阿尔拜辛山坡回望整座宫城。到了塞维利亚，可以对照王宫的庭院、大教堂的钟楼和西班牙广场的彩色瓷砖。</p>
-        <p>晚餐可以点几份小吃分着吃，试试塞维利亚的菠菜炖鹰嘴豆。晚上如果还有体力，可以听一场弗拉门戈。</p>
+        <p>在格拉纳达，上午进<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="格拉纳达山丘上的宫殿群，日间通票把宫殿、堡垒和花园串在一起。" data-url="#poi-alhambra" data-label="查看购票和入场">阿尔罕布拉宫</button>看<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="阿尔罕布拉宫里以精细雕饰和庭院著称的一组宫殿，需要按票面的指定时段进入。" data-url="#poi-alhambra" data-label="查看预约细节">纳斯瑞德宫</button>的雕花和水院，下午从<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="与阿尔罕布拉宫隔谷相望的坡地老城区，可以走到圣尼古拉斯观景台回看全景。">阿尔拜辛</button>山坡回望整座宫城。到了塞维利亚，可以对照<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="这里是塞维利亚王宫。留意宫室里的穆德哈尔式装饰，再从庭院走进花园。" data-url="#poi-seville-alcazar" data-label="查看塞维利亚王宫">王宫</button>的庭院、<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="吉拉尔达塔是塞维利亚大教堂的钟楼，从老城就能看到它。" data-url="#poi-seville-cathedral" data-label="查看大教堂与钟楼">大教堂的钟楼</button>和<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="塞维利亚的半圆形广场，沿建筑外侧可以看到以西班牙各地为主题的彩瓷壁龛。" data-url="#day-6" data-label="查看塞维利亚抵达日">西班牙广场</button>的彩色瓷砖。</p>
+        <p>晚餐可以点几份小吃分着吃，试试塞维利亚的<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="塞维利亚的热塔帕斯，菠菜和软糯鹰嘴豆常用蒜、孜然一起调味。" data-note-photo="{&quot;caption&quot;: &quot;菠菜炖鹰嘴豆&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Garbanzos_y_espinacas.jpg&quot;, &quot;author&quot;: &quot;Xemenendura&quot;, &quot;license&quot;: &quot;CC BY-SA 3.0&quot;, &quot;src&quot;: &quot;itinerary-photos/food-spinach.webp&quot;}">菠菜炖鹰嘴豆</button>。晚上如果还有体力，可以听一场<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="安达卢西亚的一种表演传统，现场常能听到歌唱和吉他，看到舞蹈和击掌。">弗拉门戈</button>。</p>
         <a class="overview-link" href="#day-5">看格拉纳达当天安排 <span aria-hidden="true">→</span></a>
       </div>
-      <figure class="overview-photo">
-        <img src="itinerary-photos/alhambra-1.webp" alt="从圣尼古拉斯观景台看阿尔罕布拉宫" loading="lazy" decoding="async">
+      <figure class="overview-photo" data-overview-photos="[{&quot;caption&quot;: &quot;从圣尼古拉斯观景台看阿尔罕布拉宫&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Alhambra_evening_panorama_Mirador_San_Nicolas_sRGB-1.jpg&quot;, &quot;author&quot;: &quot;Slaunger&quot;, &quot;license&quot;: &quot;CC BY-SA 3.0&quot;, &quot;src&quot;: &quot;itinerary-photos/alhambra-1.webp&quot;}, {&quot;caption&quot;: &quot;纳斯瑞德宫桃金娘庭院&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Patio_de_los_Arrayanes_Alhambra_02_2014.jpg&quot;, &quot;author&quot;: &quot;Tuxyso&quot;, &quot;license&quot;: &quot;CC BY-SA 3.0&quot;, &quot;src&quot;: &quot;itinerary-photos/nasrid-1.webp&quot;}, {&quot;caption&quot;: &quot;塞维利亚西班牙广场全景&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg&quot;, &quot;author&quot;: &quot;Carlos Delgado&quot;, &quot;license&quot;: &quot;CC BY-SA 4.0&quot;, &quot;src&quot;: &quot;itinerary-photos/plaza-0.webp&quot;}]" aria-label="1/17–1/20 · 格拉纳达与塞维利亚照片">
+        <div class="overview-photo-stage">
+          <img src="itinerary-photos/alhambra-1.webp" alt="从圣尼古拉斯观景台看阿尔罕布拉宫" loading="lazy" decoding="async">
+          <button class="overview-photo-prev" type="button" aria-label="上一张照片" data-slide="-1">‹</button>
+          <button class="overview-photo-next" type="button" aria-label="下一张照片" data-slide="1">›</button>
+          <span class="overview-photo-count" aria-live="polite">1 / 3</span>
+        </div>
         <figcaption><span>从圣尼古拉斯观景台看阿尔罕布拉宫</span><a href="https://commons.wikimedia.org/wiki/File:Alhambra_evening_panorama_Mirador_San_Nicolas_sRGB-1.jpg" target="_blank" rel="noopener">Slaunger · CC BY-SA 3.0</a></figcaption>
       </figure>
     </article>
     <article class="overview-story">
       <div class="overview-copy">
         <p class="overview-dates">1/21–1/22 · 里斯本与罗卡角</p>
-        <h3>从特茹河走到大西洋</h3>
-        <p>在里斯本，商业广场面向特茹河，阿尔法玛的老巷沿山坡往上走，也是听法多的地方。到贝伦区看修道院后再往西开，罗卡角的灯塔、海崖和大西洋是这段路最开阔的一幕。</p>
-        <p>贝伦区可以吃一枚热葡挞配浓缩咖啡。正餐若想试当地口味，菜单上找 bacalhau，也就是盐渍鳕鱼。</p>
+        <h3>从<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="里斯本位于特茹河河口，商业广场面前开阔的水面就是河口的一部分。">特茹河</button>走到大西洋</h3>
+        <p>在里斯本，<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="面朝特茹河的里斯本广场，葡语叫 Praça do Comércio，适合从这里走到河边。">商业广场</button>面向<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="里斯本位于特茹河河口，商业广场面前开阔的水面就是河口的一部分。">特茹河</button>，<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="从河边沿坡道走进这片老城区，可以看到窄巷和密集的屋顶，也是法多演出的集中地之一。">阿尔法玛</button>的老巷沿山坡往上走，也是听<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="葡萄牙的歌唱传统，常由歌手配弦乐演出，里斯本老城有专门的法多小馆。">法多</button>的地方。到<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="里斯本市中心以西的河畔街区，可以顺路把修道院和吃葡挞排在一起。" data-url="#day-9" data-label="查看里斯本当天行程">贝伦区</button>看<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="这里指热罗尼莫斯修道院，石雕精细的回廊和教堂是两个参观部分。" data-url="#poi-jeronimos" data-label="查看修道院预约">修道院</button>后再往西开，<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="里斯本以西的岩石海岬，从观景区可以看灯塔、海崖和大西洋。" data-url="#day-9" data-label="查看罗卡角行程">罗卡角</button>的灯塔、海崖和大西洋是这段路最开阔的一幕。</p>
+        <p><button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="里斯本市中心以西的河畔街区，可以顺路把修道院和吃葡挞排在一起。" data-url="#day-9" data-label="查看里斯本当天行程">贝伦区</button>可以吃一枚热<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="酥皮裹着柔软的蛋奶馅，趁热吃可以撒一点肉桂粉。" data-note-photo="{&quot;src&quot;: &quot;itinerary-photos/food-nata.webp&quot;, &quot;caption&quot;: &quot;葡式蛋挞&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Pastel_de_nata_(18616473070).jpg&quot;, &quot;author&quot;: &quot;fw42 from Germany&quot;, &quot;license&quot;: &quot;CC BY 2.0&quot;}">葡挞</button>配浓缩咖啡。正餐若想试当地口味，菜单上找 bacalhau，也就是<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="葡语叫 bacalhau，图中是里斯本常见的 Brás 做法，用鳕鱼丝拌蛋和细薯条。" data-note-photo="{&quot;caption&quot;: &quot;里斯本式盐渍鳕鱼料理 Bacalhau à Brás&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Bacalhau_a_Bras.jpg&quot;, &quot;author&quot;: &quot;Fpenteado at en.wikipedia&quot;, &quot;license&quot;: &quot;CC BY-SA 3.0&quot;, &quot;src&quot;: &quot;itinerary-photos/food-cod.webp&quot;}">盐渍鳕鱼</button>。</p>
         <a class="overview-link" href="#day-9">看罗卡角当天安排 <span aria-hidden="true">→</span></a>
       </div>
-      <figure class="overview-photo">
-        <img src="itinerary-photos/roca-1.webp" alt="罗卡角灯塔" loading="lazy" decoding="async">
+      <figure class="overview-photo" data-overview-photos="[{&quot;caption&quot;: &quot;罗卡角灯塔&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Coasts_of_Cabo_da_Roca_13.jpg&quot;, &quot;author&quot;: &quot;Kent Wang&quot;, &quot;license&quot;: &quot;CC BY 4.0&quot;, &quot;src&quot;: &quot;itinerary-photos/roca-1.webp&quot;}, {&quot;caption&quot;: &quot;里斯本商业广场&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Lisboa%2C_Terreiro_do_Pa%C3%A7o_1.jpg&quot;, &quot;author&quot;: &quot;LBM1948&quot;, &quot;license&quot;: &quot;CC BY-SA 4.0&quot;, &quot;src&quot;: &quot;itinerary-photos/lisbon-0.webp&quot;}, {&quot;caption&quot;: &quot;热罗尼莫斯修道院外观&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:1502_legte_K%C3%B6nig_Manuel_I._den_Grundstein_f%C3%BCr_das_Hieronymus_Kloster_in_Lissabon._06.jpg&quot;, &quot;author&quot;: &quot;Holger Uwe Schmitt&quot;, &quot;license&quot;: &quot;CC BY-SA 4.0&quot;, &quot;src&quot;: &quot;itinerary-photos/jeronimos-0.webp&quot;}]" aria-label="1/21–1/22 · 里斯本与罗卡角照片">
+        <div class="overview-photo-stage">
+          <img src="itinerary-photos/roca-1.webp" alt="罗卡角灯塔" loading="lazy" decoding="async">
+          <button class="overview-photo-prev" type="button" aria-label="上一张照片" data-slide="-1">‹</button>
+          <button class="overview-photo-next" type="button" aria-label="下一张照片" data-slide="1">›</button>
+          <span class="overview-photo-count" aria-live="polite">1 / 3</span>
+        </div>
         <figcaption><span>罗卡角灯塔</span><a href="https://commons.wikimedia.org/wiki/File:Coasts_of_Cabo_da_Roca_13.jpg" target="_blank" rel="noopener">Kent Wang · CC BY 4.0</a></figcaption>
       </figure>
     </article>
@@ -196,12 +227,17 @@ section{margin-bottom:63px}.section-title{display:flex;align-items:end;justify-c
       <div class="overview-copy">
         <p class="overview-dates">1/23–1/24 · 马德里</p>
         <h3>回到内陆，在老城和公园慢下来</h3>
-        <p>从里斯本回西班牙内陆后，在马德里把车留在酒店。上午可以从太阳门广场步行经主广场到王宫，下午转去丽池公园，看大湖和湖边的柱廊。</p>
-        <p>经过主广场时，可以找一份 bocadillo de calamares，也就是马德里常见的炸鱿鱼圈三明治。</p>
+        <p>从里斯本回西班牙内陆后，在马德里把车留在酒店。上午可以从<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="马德里老城的步行起点，可以找「零公里」地标，再沿 Calle Mayor 往主广场走。">太阳门广场</button>步行经<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="地图上是 Plaza Mayor，拱廊围着广场，可以顺路找炸鱿鱼三明治。">主广场</button>到<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="这里是马德里王宫，从老城西侧走到东方广场就能看外观。" data-url="#poi-madrid-palace" data-label="查看马德里王宫预约">王宫</button>，下午转去<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="马德里市中心的公园，途中可以在大湖边看纪念碑与半圆形柱廊。" data-url="#day-11" data-label="查看马德里行程">丽池公园</button>，看大湖和湖边的柱廊。</p>
+        <p>经过<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="地图上是 Plaza Mayor，拱廊围着广场，可以顺路找炸鱿鱼三明治。">主广场</button>时，可以试试<button type="button" class="itinerary-term" aria-expanded="false" aria-controls="itinerary-note" data-note="把炸鱿鱼圈夹进面包，是马德里主广场周边的经典小吃。" data-note-photo="{&quot;caption&quot;: &quot;炸鱿鱼圈三明治&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Bocadillo_de_calamares_22.jpg&quot;, &quot;author&quot;: &quot;Xemenendura&quot;, &quot;license&quot;: &quot;CC BY-SA 4.0&quot;, &quot;src&quot;: &quot;itinerary-photos/food-calamari.webp&quot;}">炸鱿鱼圈三明治</button>，菜单上叫 bocadillo de calamares。</p>
         <a class="overview-link" href="#day-11">看马德里当天安排 <span aria-hidden="true">→</span></a>
       </div>
-      <figure class="overview-photo">
-        <img src="itinerary-photos/retiro-0.webp" alt="丽池公园的大湖和阿方索十二世纪念碑" loading="lazy" decoding="async">
+      <figure class="overview-photo" data-overview-photos="[{&quot;caption&quot;: &quot;丽池公园的大湖和阿方索十二世纪念碑&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Parque_del_Retiro_en_Madrid%2C_monumento_a_Alfonso_XIII_-_panoramio.jpg&quot;, &quot;author&quot;: &quot;cesar.ruiz&quot;, &quot;license&quot;: &quot;CC BY-SA 3.0&quot;, &quot;src&quot;: &quot;itinerary-photos/retiro-0.webp&quot;}, {&quot;caption&quot;: &quot;马德里主广场全景&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Madrid_Plaza_Mayor_%2848733706273%29.jpg&quot;, &quot;author&quot;: &quot;Jorge Franganillo&quot;, &quot;license&quot;: &quot;CC BY 2.0&quot;, &quot;src&quot;: &quot;itinerary-photos/mayor-0.webp&quot;}, {&quot;caption&quot;: &quot;马德里王宫与周边街区&quot;, &quot;source&quot;: &quot;https://commons.wikimedia.org/wiki/File:Palacio_Real_de_Madrid_Julio_2016_%28cropped%29.jpg&quot;, &quot;author&quot;: &quot;Tim Adams&quot;, &quot;license&quot;: &quot;CC BY-SA 4.0&quot;, &quot;src&quot;: &quot;itinerary-photos/palace-0.webp&quot;}]" aria-label="1/23–1/24 · 马德里照片">
+        <div class="overview-photo-stage">
+          <img src="itinerary-photos/retiro-0.webp" alt="丽池公园的大湖和阿方索十二世纪念碑" loading="lazy" decoding="async">
+          <button class="overview-photo-prev" type="button" aria-label="上一张照片" data-slide="-1">‹</button>
+          <button class="overview-photo-next" type="button" aria-label="下一张照片" data-slide="1">›</button>
+          <span class="overview-photo-count" aria-live="polite">1 / 3</span>
+        </div>
         <figcaption><span>丽池公园的大湖和阿方索十二世纪念碑</span><a href="https://commons.wikimedia.org/wiki/File:Parque_del_Retiro_en_Madrid%2C_monumento_a_Alfonso_XIII_-_panoramio.jpg" target="_blank" rel="noopener">cesar.ruiz · CC BY-SA 3.0</a></figcaption>
       </figure>
     </article>
@@ -417,22 +453,50 @@ for (const [index, button] of controls.entries()) {
 }
 drawMap();
 </script>
+<script>
+for (const figure of document.querySelectorAll('[data-overview-photos]')) {
+  const slides = JSON.parse(figure.dataset.overviewPhotos);
+  const image = figure.querySelector('img');
+  const caption = figure.querySelector('figcaption span');
+  const credit = figure.querySelector('figcaption a');
+  const count = figure.querySelector('.overview-photo-count');
+  let index = 0;
+  figure.addEventListener('click', event => {
+    const control = event.target.closest('button[data-slide]');
+    if (!control) return;
+    index = (index + Number(control.dataset.slide) + slides.length) % slides.length;
+    const slide = slides[index];
+    image.src = slide.src;
+    image.alt = slide.caption;
+    caption.textContent = slide.caption;
+    credit.href = slide.source;
+    credit.textContent = [slide.author, slide.license].filter(Boolean).join(' · ');
+    count.textContent = `${index + 1} / ${slides.length}`;
+  });
+}
+</script>
 <div id="itinerary-note" class="itinerary-note" role="dialog" aria-labelledby="itinerary-note-title" aria-describedby="itinerary-note-description" hidden>
   <div class="itinerary-note-head">
     <h3 id="itinerary-note-title"></h3>
     <button type="button" aria-label="关闭解释">×</button>
   </div>
   <p id="itinerary-note-description"></p>
-  <a hidden></a>
+  <figure hidden>
+    <img alt="">
+    <figcaption><a target="_blank" rel="noopener"></a></figcaption>
+  </figure>
+  <a class="itinerary-note-link" hidden></a>
 </div>
 <script>
 (() => {
-  const days = document.getElementById('days');
   const note = document.getElementById('itinerary-note');
   const title = document.getElementById('itinerary-note-title');
   const description = document.getElementById('itinerary-note-description');
   const closeButton = note.querySelector('button');
-  const link = note.querySelector('a');
+  const link = note.querySelector('.itinerary-note-link');
+  const figure = note.querySelector('figure');
+  const image = figure.querySelector('img');
+  const credit = figure.querySelector('a');
   const nav = document.querySelector('.nav');
   let active;
 
@@ -466,7 +530,7 @@ drawMap();
     note.style.top = Math.max(topLimit, Math.min(top, height - note.offsetHeight - edge)) + 'px';
   }
 
-  days.addEventListener('click', event => {
+  document.querySelector('main').addEventListener('click', event => {
     const trigger = event.target.closest('.itinerary-term');
     if (!trigger) return;
     if (trigger === active) {
@@ -478,6 +542,14 @@ drawMap();
     active.setAttribute('aria-expanded', 'true');
     title.textContent = trigger.textContent;
     description.textContent = trigger.dataset.note;
+    figure.hidden = !trigger.dataset.notePhoto;
+    if (!figure.hidden) {
+      const details = JSON.parse(trigger.dataset.notePhoto);
+      image.alt = details.caption;
+      image.src = details.src;
+      credit.href = details.source;
+      credit.textContent = [details.author, details.license].filter(Boolean).join(' · ');
+    }
     link.hidden = !trigger.dataset.url;
     if (!link.hidden) {
       link.href = trigger.dataset.url;
@@ -488,6 +560,7 @@ drawMap();
     position();
     if (active) closeButton.focus({preventScroll: true});
   });
+  image.addEventListener('load', position);
 
   closeButton.addEventListener('click', () => close(true));
   link.addEventListener('click', () => close());
