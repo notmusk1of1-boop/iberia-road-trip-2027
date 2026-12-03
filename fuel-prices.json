@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-03T14:27:29+00:00",
+  "checked_at": "2026-12-03T20:09:01+00:00",
   "price_date": "2026-11-30",
   "published_label": "3 December 2026",
   "source": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
@@ -20,8 +20,8 @@
     }
   },
   "exchange_rate": {
-    "eur_cny": 7.2306,
-    "date": "2026-12-02",
+    "eur_cny": 7.2094,
+    "date": "2026-12-03",
     "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
   }
 }
